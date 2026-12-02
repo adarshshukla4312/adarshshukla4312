@@ -295,11 +295,12 @@ def build_contributions_svg(
     sans = "Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"
     mono = "'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
 
-    # Outer panel: 960 x 240, rx=16, 24px outer padding
-    # Left column (x=24..280, w=256): Title + 3 pure-number stat rows (48px each, 8px gap)
-    # Right column (x=312..904): Main chart spanning ~2/3 width (Unslop chart hierarchy rule)
-    x0, x1 = 328.0, 896.0
-    y_top, y_bot = 68.0, 196.0
+    # Strict 4px/8px geometry:
+    # Outer panel: 960 x 232, rx=16, 24px outer padding
+    # Left column (x=24..264, w=240): Open typographic hierarchy (1 hero KPI + 2 quiet secondary stats below hairline)
+    # Right column (x=312..896): Main chart spanning ~2/3 width (Unslop chart hierarchy rule)
+    x0, x1 = 312.0, 896.0
+    y_top, y_bot = 68.0, 188.0
     chart_w = x1 - x0
     chart_h = y_bot - y_top
 
@@ -316,13 +317,15 @@ def build_contributions_svg(
     line_d = smooth_spline_path(pts)
     area_d = f"{line_d} L {pts[-1][0]:.1f} {y_bot:.1f} L {pts[0][0]:.1f} {y_bot:.1f} Z"
 
+    # Approximate true spline length for crisp, zero-lag draw-in animation
+    path_len = 0.0
+    for i in range(n - 1):
+        path_len += math.hypot(pts[i + 1][0] - pts[i][0], pts[i + 1][1] - pts[i][1])
+    path_len = max(200.0, round(path_len * 1.12, 1))
+
     peak_idx = max(range(n), key=lambda i: monthly[i][1])
     peak_x, peak_y = pts[peak_idx]
     peak_month, peak_val = monthly[peak_idx]
-
-    # Quiet peak annotation positioned cleanly without clutter
-    tip_x = min(max(peak_x, x0 + 44), x1 - 44)
-    tip_y = max(56.0, peak_y - 14.0)
 
     # 4 horizontal hairline grid levels
     grid_svg = []
@@ -340,8 +343,9 @@ def build_contributions_svg(
     x_labels = []
     for i, (lbl, _) in enumerate(monthly):
         if i % 2 == 0 or i == n - 1:
+            col = t["secondary"] if i == peak_idx else t["muted"]
             x_labels.append(
-                f'  <text x="{pts[i][0]:.1f}" y="{y_bot + 20:.1f}" text-anchor="middle" fill="{t["muted"]}" font-family="{mono}" font-size="11" font-weight="400">{lbl}</text>'
+                f'  <text x="{pts[i][0]:.1f}" y="{y_bot + 20:.1f}" text-anchor="middle" fill="{col}" font-family="{mono}" font-size="11" font-weight="400">{lbl}</text>'
             )
 
     bevel_outer = (
@@ -349,66 +353,60 @@ def build_contributions_svg(
         if is_dark else ""
     )
 
-    # Three pure-typography stat cards (no decorative bars, no icons, weights 400-500, 8px concentric radius)
-    stat_rows = [
-        (72,  f"{total_contribs:,}", "Contributions"),
-        (124, f"{public_repos}",     "Public repos"),
-        (176, joined_label,          "Active since"),
-    ]
-    stats_svg = []
-    for sy, fig, lbl in stat_rows:
-        bevel_row = (
-            f'  <line x1="32" y1="{sy + 1}" x2="272" y2="{sy + 1}" stroke="{t["hairline"]}" stroke-opacity="0.08" stroke-width="1"/>\n'
-            if is_dark else ""
-        )
-        stats_svg.append(
-            f'  <rect x="24" y="{sy}" width="256" height="44" rx="8" fill="{t["card"]}" stroke="{t["hairline"]}" stroke-opacity="{t["hair_op"]}" stroke-width="1"/>\n'
-            f'{bevel_row}'
-            f'  <text x="40" y="{sy + 27}" fill="{t["text"]}" font-family="{mono}" font-size="16" font-weight="500">{fig}</text>\n'
-            f'  <text x="264" y="{sy + 26}" text-anchor="end" fill="{t["muted"]}" font-family="{sans}" font-size="12" font-weight="400">{lbl}</text>'
-        )
-
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 240" width="960" height="240">
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 232" width="960" height="232">
   <title>{DISPLAY_NAME} — Contributions</title>
   <defs>
-    <!-- Single-accent calm vertical fade (zero multi-hue gradients) -->
     <linearGradient id="area-wash-{theme}" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="{t["accent"]}" stop-opacity="{"0.16" if is_dark else "0.12"}"/>
+      <stop offset="0%" stop-color="{t["accent"]}" stop-opacity="{"0.16" if is_dark else "0.11"}"/>
       <stop offset="100%" stop-color="{t["accent"]}" stop-opacity="0.0"/>
     </linearGradient>
   </defs>
 
-  <rect x="0.5" y="0.5" width="959" height="239" rx="16" fill="{t["bg"]}" stroke="{t["hairline"]}" stroke-opacity="{t["hair_op"]}" stroke-width="1"/>
+  <rect x="0.5" y="0.5" width="959" height="231" rx="16" fill="{t["bg"]}" stroke="{t["hairline"]}" stroke-opacity="{t["hair_op"]}" stroke-width="1"/>
 {bevel_outer}
 
-  <!-- Left column: Name only (no username) + quiet sentence-case sublabel -->
-  <text x="24" y="40" fill="{t["text"]}" font-family="{sans}" font-size="18" font-weight="500" letter-spacing="-0.2">{DISPLAY_NAME}</text>
-  <text x="24" y="58" fill="{t["muted"]}" font-family="{sans}" font-size="12" font-weight="400">GitHub activity over the last 12 months</text>
+  <!-- Left column: Open typographic hierarchy (zero box-in-a-box clutter, name only) -->
+  <text x="24" y="40" fill="{t["text"]}" font-family="{sans}" font-size="16" font-weight="500" letter-spacing="-0.16">{DISPLAY_NAME}</text>
+  <text x="24" y="58" fill="{t["muted"]}" font-family="{sans}" font-size="12" font-weight="400">Last 12 months</text>
 
-{chr(10).join(stats_svg)}
+  <!-- Hero figure (focal point of left column) -->
+  <text x="24" y="112" fill="{t["text"]}" font-family="{mono}" font-size="36" font-weight="500" letter-spacing="-0.72">{total_contribs:,}</text>
+  <text x="24" y="132" fill="{t["secondary"]}" font-family="{sans}" font-size="12" font-weight="400">Contributions</text>
+
+  <!-- Quiet hairline separating primary KPI from secondary metadata -->
+  <line x1="24" y1="152" x2="264" y2="152" stroke="{t["hairline"]}" stroke-opacity="{t["hair_op"]}" stroke-width="1"/>
+
+  <!-- Two secondary figures side-by-side -->
+  <text x="24" y="180" fill="{t["text"]}" font-family="{mono}" font-size="16" font-weight="500">{public_repos}</text>
+  <text x="24" y="198" fill="{t["muted"]}" font-family="{sans}" font-size="12" font-weight="400">Public repos</text>
+
+  <text x="148" y="180" fill="{t["text"]}" font-family="{mono}" font-size="16" font-weight="500">{joined_label}</text>
+  <text x="148" y="198" fill="{t["muted"]}" font-family="{sans}" font-size="12" font-weight="400">Active since</text>
 
   <!-- Vertical hairline divider -->
-  <line x1="304" y1="24" x2="304" y2="216" stroke="{t["hairline"]}" stroke-opacity="{t["hair_op"]}" stroke-width="1"/>
+  <line x1="288" y1="24" x2="288" y2="208" stroke="{t["hairline"]}" stroke-opacity="{t["hair_op"]}" stroke-width="1"/>
 
-  <!-- Right column: Moment 2 — Single-accent monotone contribution spline -->
-  <text x="328" y="40" fill="{t["text"]}" font-family="{sans}" font-size="13" font-weight="500">Monthly contributions</text>
-  <text x="896" y="40" text-anchor="end" fill="{t["muted"]}" font-family="{mono}" font-size="12" font-weight="400">Peak {peak_val} in {peak_month}</text>
+  <!-- Right column: Primary chart (2/3 width, single accent, hairline peak guide) -->
+  <text x="312" y="40" fill="{t["text"]}" font-family="{sans}" font-size="13" font-weight="500">Monthly contributions</text>
+  <text x="896" y="40" text-anchor="end" fill="{t["accent"]}" font-family="{mono}" font-size="12" font-weight="500">Peak {peak_val} · {peak_month}</text>
 
 {chr(10).join(grid_svg)}
 
-  <!-- Single-hue wash -->
+  <!-- Subtle vertical reference hairline locked to peak month -->
+  <line x1="{peak_x:.1f}" y1="{peak_y:.1f}" x2="{peak_x:.1f}" y2="{y_bot:.1f}" stroke="{t["accent"]}" stroke-opacity="0.28" stroke-width="1" stroke-dasharray="2 3"/>
+
+  <!-- Calm single-hue area wash -->
   <path d="{area_d}" fill="url(#area-wash-{theme})">
-    <animate attributeName="opacity" values="0;1" calcMode="spline" keyTimes="0;1" keySplines="0.22 1 0.36 1" dur="0.7s" fill="freeze"/>
+    <animate attributeName="opacity" values="0;1" calcMode="spline" keyTimes="0;1" keySplines="0.22 1 0.36 1" dur="0.65s" fill="freeze"/>
   </path>
 
-  <!-- Crisp single-accent spline (one-shot ease-out draw-in, zero infinite pulsing) -->
-  <path d="{line_d}" fill="none" stroke="{t["accent"]}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1400" stroke-dashoffset="0">
-    <animate attributeName="stroke-dashoffset" values="1400;0" calcMode="spline" keyTimes="0;1" keySplines="0.22 1 0.36 1" dur="0.9s" fill="freeze"/>
+  <!-- Crisp single-accent monotone spline (exact-length ease-out draw-in, zero infinite pulsing) -->
+  <path d="{line_d}" fill="none" stroke="{t["accent"]}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="{path_len}" stroke-dashoffset="0">
+    <animate attributeName="stroke-dashoffset" values="{path_len};0" calcMode="spline" keyTimes="0;1" keySplines="0.22 1 0.36 1" dur="0.75s" fill="freeze"/>
   </path>
 
-  <!-- Quiet peak point marker -->
+  <!-- Single crisp peak marker (no glowing halo, no noisy dots on flat months) -->
   <circle cx="{peak_x:.1f}" cy="{peak_y:.1f}" r="4" fill="{t["accent"]}" stroke="{t["bg"]}" stroke-width="2"/>
-  <text x="{tip_x:.1f}" y="{tip_y:.1f}" text-anchor="middle" fill="{t["secondary"]}" font-family="{mono}" font-size="11" font-weight="500">{peak_val}</text>
 
 {chr(10).join(x_labels)}
 </svg>
@@ -484,7 +482,7 @@ def main() -> None:
     ASSETS.mkdir(parents=True, exist_ok=True)
     for theme in ("dark", "light"):
         (ASSETS / f"hero-{theme}.svg").write_text(build_hero_svg(theme, langs), encoding="utf-8")
-        (ASSETS / f"contributions-{theme}.svg").write_text(
+        (ASSETS / f"activity-{theme}.svg").write_text(
             build_contributions_svg(theme, total_contribs, public_repos, joined_label, monthly),
             encoding="utf-8",
         )

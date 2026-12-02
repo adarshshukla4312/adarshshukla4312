@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 232" width="960" height="232">
+  <title>Adarsh Shukla — Contributions</title>
+  <defs>
+    <linearGradient id="area-wash-light" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1d4ed8" stop-opacity="0.11"/>
+      <stop offset="100%" stop-color="#1d4ed8" stop-opacity="0.0"/>
+    </linearGradient>
+  </defs>
+
+  <rect x="0.5" y="0.5" width="959" height="231" rx="16" fill="#f5f7fa" stroke="#111827" stroke-opacity="0.09" stroke-width="1"/>
+
+
+  <!-- Left column: Open typographic hierarchy (zero box-in-a-box clutter, name only) -->
+  <text x="24" y="40" fill="#111827" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="16" font-weight="500" letter-spacing="-0.16">Adarsh Shukla</text>
+  <text x="24" y="58" fill="#6b7487" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12" font-weight="400">Last 12 months</text>
+
+  <!-- Hero figure (focal point of left column) -->
+  <text x="24" y="112" fill="#111827" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="36" font-weight="500" letter-spacing="-0.72">426</text>
+  <text x="24" y="132" fill="#4b5565" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12" font-weight="400">Contributions</text>
+
+  <!-- Quiet hairline separating primary KPI from secondary metadata -->
+  <line x1="24" y1="152" x2="264" y2="152" stroke="#111827" stroke-opacity="0.09" stroke-width="1"/>
+
+  <!-- Two secondary figures side-by-side -->
+  <text x="24" y="180" fill="#111827" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16" font-weight="500">24</text>
+  <text x="24" y="198" fill="#6b7487" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12" font-weight="400">Public repos</text>
+
+  <text x="148" y="180" fill="#111827" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16" font-weight="500">Aug 2025</text>
+  <text x="148" y="198" fill="#6b7487" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12" font-weight="400">Active since</text>
+
+  <!-- Vertical hairline divider -->
+  <line x1="288" y1="24" x2="288" y2="208" stroke="#111827" stroke-opacity="0.09" stroke-width="1"/>
+
+  <!-- Right column: Primary chart (2/3 width, single accent, hairline peak guide) -->
+  <text x="312" y="40" fill="#111827" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" font-weight="500">Monthly contributions</text>
+  <text x="896" y="40" text-anchor="end" fill="#1d4ed8" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="500">Peak 104 · Jul</text>
+
+  <line x1="312.0" y1="188.0" x2="896.0" y2="188.0" stroke="#111827" stroke-opacity="0.09" stroke-width="1"/>
+  <text x="908.0" y="192.0" fill="#6b7487" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="400">0</text>
+  <line x1="312.0" y1="158.0" x2="896.0" y2="158.0" stroke="#111827" stroke-opacity="0.09" stroke-width="1" stroke-dasharray="2 4"/>
+  <text x="908.0" y="162.0" fill="#6b7487" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="400">30</text>
+  <line x1="312.0" y1="128.0" x2="896.0" y2="128.0" stroke="#111827" stroke-opacity="0.09" stroke-width="1" stroke-dasharray="2 4"/>
+  <text x="908.0" y="132.0" fill="#6b7487" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="400">60</text>
+  <line x1="312.0" y1="98.0" x2="896.0" y2="98.0" stroke="#111827" stroke-opacity="0.09" stroke-width="1" stroke-dasharray="2 4"/>
+  <text x="908.0" y="102.0" fill="#6b7487" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="400">90</text>
+  <line x1="312.0" y1="68.0" x2="896.0" y2="68.0" stroke="#111827" stroke-opacity="0.09" stroke-width="1" stroke-dasharray="2 4"/>
+  <text x="908.0" y="72.0" fill="#6b7487" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="400">120</text>
+
+  <!-- Subtle vertical reference hairline locked to peak month -->
+  <line x1="630.5" y1="84.0" x2="630.5" y2="188.0" stroke="#1d4ed8" stroke-opacity="0.28" stroke-width="1" stroke-dasharray="2 3"/>
+
+  <!-- Calm single-hue area wash -->
+  <path d="M 312.0 143.0 C 329.7 151.7, 347.4 167.0, 365.1 169.0 C 382.8 171.0, 400.5 171.0, 418.2 171.0 C 435.9 171.0, 453.6 169.8, 471.3 168.0 C 489.0 166.2, 506.7 160.0, 524.4 160.0 C 542.1 160.0, 559.8 160.0, 577.5 160.0 C 595.2 160.0, 612.8 84.0, 630.5 84.0 C 648.2 84.0, 665.9 144.7, 683.6 158.0 C 701.3 171.3, 719.0 167.5, 736.7 172.0 C 754.4 176.5, 772.1 188.0, 789.8 188.0 C 807.5 188.0, 825.2 126.0, 842.9 126.0 C 860.6 126.0, 878.3 160.7, 896.0 178.0 L 896.0 188.0 L 312.0 188.0 Z" fill="url(#area-wash-light)">
+    <animate attributeName="opacity" values="0;1" calcMode="spline" keyTimes="0;1" keySplines="0.22 1 0.36 1" dur="0.65s" fill="freeze"/>
+  </path>
+
+  <!-- Crisp single-accent monotone spline (exact-length ease-out draw-in, zero infinite pulsing) -->
+  <path d="M 312.0 143.0 C 329.7 151.7, 347.4 167.0, 365.1 169.0 C 382.8 171.0, 400.5 171.0, 418.2 171.0 C 435.9 171.0, 453.6 169.8, 471.3 168.0 C 489.0 166.2, 506.7 160.0, 524.4 160.0 C 542.1 160.0, 559.8 160.0, 577.5 160.0 C 595.2 160.0, 612.8 84.0, 630.5 84.0 C 648.2 84.0, 665.9 144.7, 683.6 158.0 C 701.3 171.3, 719.0 167.5, 736.7 172.0 C 754.4 176.5, 772.1 188.0, 789.8 188.0 C 807.5 188.0, 825.2 126.0, 842.9 126.0 C 860.6 126.0, 878.3 160.7, 896.0 178.0" fill="none" stroke="#1d4ed8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="809.0" stroke-dashoffset="0">
+    <animate attributeName="stroke-dashoffset" values="809.0;0" calcMode="spline" keyTimes="0;1" keySplines="0.22 1 0.36 1" dur="0.75s" fill="freeze"/>
+  </path>
+
+  <!-- Single crisp peak marker (no glowing halo, no noisy dots on flat months) -->
+  <circle cx="630.5" cy="84.0" r="4" fill="#1d4ed8" stroke="#f5f7fa" stroke-width="2"/>
+
+  <text x="312.0" y="208.0" text-anchor="middle" fill="#6b7487" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="400">Jan</text>
+  <text x="418.2" y="208.0" text-anchor="middle" fill="#6b7487" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="400">Mar</text>
+  <text x="524.4" y="208.0" text-anchor="middle" fill="#6b7487" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="400">May</text>
+  <text x="630.5" y="208.0" text-anchor="middle" fill="#4b5565" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="400">Jul</text>
+  <text x="736.7" y="208.0" text-anchor="middle" fill="#6b7487" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="400">Sep</text>
+  <text x="842.9" y="208.0" text-anchor="middle" fill="#6b7487" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="400">Nov</text>
+  <text x="896.0" y="208.0" text-anchor="middle" fill="#6b7487" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="400">Dec</text>
+</svg>

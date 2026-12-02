@@ -20,8 +20,8 @@ I got into technology and AI out of simple curiosity: wanting to look under the 
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/contributions-dark.svg">
-    <source media="(prefers-color-scheme: light)" srcset="assets/contributions-light.svg">
-    <img alt="Adarsh Shukla — GitHub Contributions" src="assets/contributions-dark.svg" width="100%">
+    <source media="(prefers-color-scheme: dark)" srcset="assets/activity-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="assets/activity-light.svg">
+    <img alt="Adarsh Shukla — GitHub Contributions" src="assets/activity-dark.svg" width="100%">
   </picture>
 </p>
