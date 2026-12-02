@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 280" width="960" height="280">
+  <title>Adarsh Shukla — Applied AI &amp; Local-First Systems</title>
+  <defs>
+    <pattern id="grid-dark" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#1e293b" stroke-width="0.8"/>
+    </pattern>
+    <linearGradient id="accent-line-dark" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="50%" stop-color="#818cf8"/>
+      <stop offset="100%" stop-color="#34d399"/>
+    </linearGradient>
+    <linearGradient id="term-bg-dark" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0d1117"/>
+      <stop offset="100%" stop-color="#111827"/>
+    </linearGradient>
+    <clipPath id="hero-clip-dark">
+      <rect x="0" y="0" width="960" height="280" rx="14"/>
+    </clipPath>
+  </defs>
+
+  <!-- Outer blueprint frame -->
+  <g clip-path="url(#hero-clip-dark)">
+    <rect x="0" y="0" width="960" height="280" fill="url(#term-bg-dark)"/>
+    <rect x="0" y="0" width="960" height="280" fill="url(#grid-dark)" opacity="0.7"/>
+    <!-- Top accent bar -->
+    <rect x="0" y="0" width="960" height="3.5" fill="url(#accent-line-dark)"/>
+  </g>
+  <rect x="1" y="1" width="958" height="278" rx="13" fill="none" stroke="#30363d" stroke-width="1.5"/>
+
+  <!-- Terminal chrome header -->
+  <circle cx="28" cy="26" r="5.5" fill="#ef4444" opacity="0.85"/>
+  <circle cx="48" cy="26" r="5.5" fill="#f59e0b" opacity="0.85"/>
+  <circle cx="68" cy="26" r="5.5" fill="#10b981" opacity="0.85"/>
+  <text x="480" y="30" text-anchor="middle" fill="#64748b" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12">adarsh@new-delhi — ~/systems — zsh</text>
+  <line x1="16" y1="44" x2="944" y2="44" stroke="#1e293b" stroke-width="1"/>
+
+  <!-- Left column: identity & command prompt -->
+  <text x="36" y="80" fill="#38bdf8" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" font-weight="600">$ whoami</text>
+  <text x="36" y="122" fill="#f8fafc" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="38" font-weight="800" letter-spacing="-0.8">Adarsh Shukla</text>
+  <text x="36" y="152" fill="#94a3b8" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="16" font-weight="500">Applied AI &amp; Local-First Systems Engineer · BCA (AI &amp; ML) @ BVIMR</text>
+
+  <!-- Live command output lines -->
+  <text x="36" y="190" fill="#34d399" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13">→</text>
+  <text x="54" y="190" fill="#cbd5e1" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13">building: <tspan fill="#38bdf8" font-weight="600">GritX</tspan> (Rust + Dual Whisper) · <tspan fill="#34d399" font-weight="600">DocPilot</tspan> (Agentic SEC 10-K RAG)</text>
+
+  <text x="36" y="216" fill="#818cf8" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13">→</text>
+  <text x="54" y="216" fill="#cbd5e1" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13">focus:    hybrid retrieval (BM25 + FAISS + RRF), evals, FastAPI &amp; Cloudflare edge</text>
+
+  <text x="36" y="244" fill="#38bdf8" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" font-weight="600">$</text>
+  <text x="54" y="244" fill="#64748b" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13">pytest -q &amp;&amp; git push origin main</text>
+  <!-- Blinking terminal cursor (pure SMIL, GitHub-safe) -->
+  <rect x="314" y="232" width="8" height="15" rx="1.5" fill="#38bdf8">
+    <animate attributeName="opacity" values="1;1;0;0" dur="1.1s" repeatCount="indefinite"/>
+  </rect>
+
+  <!-- Right column: live telemetry micro-card -->
+  <rect x="708" y="66" width="218" height="184" rx="10" fill="#0b1120" stroke="#1e293b" stroke-width="1.2"/>
+  <circle cx="728" cy="88" r="4" fill="#10b981">
+    <animate attributeName="opacity" values="1;0.35;1" dur="2.2s" repeatCount="indefinite"/>
+  </circle>
+  <text x="740" y="92" fill="#e2e8f0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="700">SYSTEMS SNAPSHOT</text>
+  <line x1="722" y1="104" x2="912" y2="104" stroke="#1e293b" stroke-width="1"/>
+
+  <text x="724" y="128" fill="#64748b" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11">LOCATION</text>
+  <text x="910" y="128" text-anchor="end" fill="#e2e8f0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11">New Delhi, IN</text>
+
+  <text x="724" y="154" fill="#64748b" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11">CORE STACK</text>
+  <text x="910" y="154" text-anchor="end" fill="#38bdf8" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11">Py · TS · Rust</text>
+
+  <text x="724" y="180" fill="#64748b" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11">AI FOCUS</text>
+  <text x="910" y="180" text-anchor="end" fill="#818cf8" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11">RAG · Agents</text>
+
+  <text x="724" y="206" fill="#64748b" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11">EDGE / OPS</text>
+  <text x="910" y="206" text-anchor="end" fill="#34d399" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11">CF · Docker</text>
+
+  <!-- Animated signal bar -->
+  <rect x="724" y="226" width="186" height="6" rx="3" fill="#1e293b"/>
+  <rect x="724" y="226" width="64" height="6" rx="3" fill="url(#accent-line-dark)">
+    <animate attributeName="x" values="724;846;724" dur="3.6s" repeatCount="indefinite"/>
+  </rect>
+</svg>
