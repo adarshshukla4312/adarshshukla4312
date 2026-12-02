@@ -1,6 +1,10 @@
 #!/usr/bin/env python3
-"""Update adarshshukla4312 GitHub profile animated SVG cards (Terminal Hero + Contributions Graph)
-using live GitHub GraphQL API data. Zero external dependencies (Python 3 stdlib only)."""
+"""Update adarshshukla4312 GitHub profile SVG cards (Hero + Contributions + Social Badges)
+using live GitHub GraphQL API data. Zero external dependencies (Python 3 stdlib only).
+
+Design system: Unslop 9-pass Ink ramp (tinted cool-ink neutrals, single sky/cobalt accent,
+sentence-case typography weights 400-500, 4px/8px grid, concentric radii, one-shot ease-out motion).
+"""
 from __future__ import annotations
 
 import json
@@ -16,16 +20,47 @@ DISPLAY_NAME = "Adarsh Shukla"
 ROOT = Path(__file__).resolve().parent.parent
 ASSETS = ROOT / "assets"
 
+# Toned semantic language hues tuned to sit calmly inside the Ink ramp (dark, light)
 LANG_PALETTE = {
-    "Java":       ("#d98a2b", "#b07219"),
-    "Python":     ("#38bdf8", "#3572A5"),
-    "PHP":        ("#818cf8", "#4F5D95"),
-    "TypeScript": ("#60a5fa", "#3178c6"),
-    "JavaScript": ("#facc15", "#ca8a04"),
-    "HTML":       ("#fb7185", "#e34c26"),
-    "Rust":       ("#fb923c", "#c2410c"),
-    "C++":        ("#f472b6", "#db2777"),
-    "CSS":        ("#a78bfa", "#7c3aed"),
+    "Java":       ("#c98a4b", "#a36324"),
+    "Python":     ("#38bdf8", "#1d4ed8"),
+    "PHP":        ("#7d86c6", "#4f5999"),
+    "TypeScript": ("#6096d6", "#2b6cb0"),
+    "JavaScript": ("#d4b64e", "#9a7b18"),
+    "HTML":       ("#cf6f61", "#b84334"),
+    "Rust":       ("#cc7e54", "#a8572c"),
+    "C++":        ("#b978a6", "#8c4a79"),
+    "CSS":        ("#8e7cc3", "#6450a1"),
+}
+
+# Unslop Ink Ramp (from unslop/references/tokens.md — zero pure #000000/#ffffff body grays)
+INK = {
+    "dark": {
+        "bg":        "#0b0d14",
+        "card":      "#11141c",
+        "raised":    "#1a1e28",
+        "text":      "#eef0f5",
+        "secondary": "#a3a9b8",
+        "muted":     "#7a8296",
+        "hairline":  "#eef0f5",
+        "hair_op":   "0.08",
+        "bevel_op":  "0.11",
+        "accent":    "#38bdf8",
+        "track":     "#1a1e28",
+    },
+    "light": {
+        "bg":        "#f5f7fa",
+        "card":      "#ffffff",
+        "raised":    "#eceff4",
+        "text":      "#111827",
+        "secondary": "#4b5565",
+        "muted":     "#6b7487",
+        "hairline":  "#111827",
+        "hair_op":   "0.09",
+        "bevel_op":  "0.0",
+        "accent":    "#1d4ed8",
+        "track":     "#e5e9f0",
+    },
 }
 
 
@@ -92,16 +127,16 @@ def compute_top_languages(user: dict) -> list[tuple[str, float, str, str]]:
         return [
             ("Java", 46.1, *LANG_PALETTE["Java"]),
             ("Python", 23.9, *LANG_PALETTE["Python"]),
-            ("PHP", 12.4, *LANG_PALETTE["PHP"]),
-            ("TypeScript", 10.3, *LANG_PALETTE["TypeScript"]),
-            ("HTML", 7.3, *LANG_PALETTE["HTML"]),
+            ("TypeScript", 12.4, *LANG_PALETTE["TypeScript"]),
+            ("HTML", 10.3, *LANG_PALETTE["HTML"]),
+            ("JavaScript", 7.3, *LANG_PALETTE["JavaScript"]),
         ]
     top = sorted(counts.items(), key=lambda kv: kv[1], reverse=True)[:5]
     total = sum(v for _, v in top) or 1
     out = []
     for name, val in top:
         pct = round((val / total) * 100.0, 1)
-        cd, cl = LANG_PALETTE.get(name, ("#94a3b8", "#64748b"))
+        cd, cl = LANG_PALETTE.get(name, ("#8b95a8", "#64748b"))
         out.append((name, pct, cd, cl))
     return out
 
@@ -112,76 +147,58 @@ def compute_monthly_series(user: dict) -> list[tuple[str, int]]:
         for d in w["contributionDays"]:
             ym = d["date"][:7]
             by_month[ym] = by_month.get(ym, 0) + int(d["contributionCount"])
-    # Keep the latest 12 full/current months for a balanced 12-point spline
     items = list(by_month.items())[-12:]
-    formatted = []
-    for ym, cnt in items:
-        dt = datetime.strptime(ym, "%Y-%m")
-        formatted.append((dt.strftime("%b '%y"), cnt))
-    return formatted
+    return [(datetime.strptime(ym, "%Y-%m").strftime("%b"), cnt) for ym, cnt in items]
 
 
 def smooth_spline_path(points: list[tuple[float, float]]) -> str:
-    """Monotone-clamped cubic Bezier spline through (x, y) points (prevents overshoot below baseline)."""
+    """Monotone-clamped cubic Bezier spline (zero overshoot below baseline)."""
     n = len(points)
     if n < 2:
         return ""
     xs = [p[0] for p in points]
     ys = [p[1] for p in points]
-    # Compute secant slopes
     deltas = [(ys[i + 1] - ys[i]) / max(1e-6, xs[i + 1] - xs[i]) for i in range(n - 1)]
     m = [0.0] * n
     m[0] = deltas[0]
     m[-1] = deltas[-1]
     for i in range(1, n - 1):
-        if deltas[i - 1] * deltas[i] <= 0:
-            m[i] = 0.0
-        else:
-            m[i] = 0.5 * (deltas[i - 1] + deltas[i])
-    # Fritsch-Carlson monotonicity constraint
+        m[i] = 0.0 if deltas[i - 1] * deltas[i] <= 0 else 0.5 * (deltas[i - 1] + deltas[i])
     for i in range(n - 1):
         if abs(deltas[i]) < 1e-9:
             m[i] = 0.0
             m[i + 1] = 0.0
         else:
-            a = m[i] / deltas[i]
-            b = m[i + 1] / deltas[i]
+            a, b = m[i] / deltas[i], m[i + 1] / deltas[i]
             s = a * a + b * b
             if s > 9.0:
                 tau = 3.0 / math.sqrt(s)
                 m[i] = tau * a * deltas[i]
                 m[i + 1] = tau * b * deltas[i]
-
     segs = [f"M {xs[0]:.1f} {ys[0]:.1f}"]
     for i in range(n - 1):
         dx = (xs[i + 1] - xs[i]) / 3.0
-        c1x, c1y = xs[i] + dx, ys[i] + m[i] * dx
-        c2x, c2y = xs[i + 1] - dx, ys[i + 1] - m[i + 1] * dx
-        segs.append(f"C {c1x:.1f} {c1y:.1f}, {c2x:.1f} {c2y:.1f}, {xs[i + 1]:.1f} {ys[i + 1]:.1f}")
+        segs.append(
+            f"C {xs[i] + dx:.1f} {ys[i] + m[i] * dx:.1f}, "
+            f"{xs[i + 1] - dx:.1f} {ys[i + 1] - m[i + 1] * dx:.1f}, "
+            f"{xs[i + 1]:.1f} {ys[i + 1]:.1f}"
+        )
     return " ".join(segs)
 
 
 def build_hero_svg(theme: str, langs: list[tuple[str, float, str, str]]) -> str:
+    t = INK[theme]
     is_dark = theme == "dark"
-    bg1 = "#0d1117" if is_dark else "#f8fafc"
-    bg2 = "#111827" if is_dark else "#f1f5f9"
-    grid = "#1e293b" if is_dark else "#e2e8f0"
-    border = "#30363d" if is_dark else "#cbd5e1"
-    divider = "#1e293b" if is_dark else "#e2e8f0"
-    card_bg = "#0b1120" if is_dark else "#ffffff"
-    card_border = "#1e293b" if is_dark else "#cbd5e1"
-    title_col = "#f8fafc" if is_dark else "#0f172a"
-    sub_col = "#94a3b8" if is_dark else "#475569"
-    body_col = "#cbd5e1" if is_dark else "#334155"
-    muted_col = "#64748b"
-    accent1 = "#38bdf8" if is_dark else "#2563eb"
-    accent2 = "#818cf8" if is_dark else "#6366f1"
-    accent3 = "#34d399" if is_dark else "#059669"
-    ring_track = "#1e293b" if is_dark else "#e2e8f0"
+    sans = "Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"
+    mono = "'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
 
-    cx, cy, r = 858, 174, 46
+    # Strict 4px/8px geometry:
+    # Outer panel: 960 x 272, rx=16, padding=24
+    # Header bar: y=0..48 (hairline at y=48)
+    # Right inner card: x=608, y=64, w=328, h=184, rx=8 (concentric: 16 - 8 = 8, padding=16)
+    cx, cy, r = 864, 176, 44
     circ = 2 * math.pi * r
-    gap = 2.6
+    gap = 2.4
 
     donut_segs = []
     legend_rows = []
@@ -189,97 +206,78 @@ def build_hero_svg(theme: str, langs: list[tuple[str, float, str, str]]) -> str:
     for idx, (name, pct, col_dark, col_light) in enumerate(langs):
         col = col_dark if is_dark else col_light
         seg_len = max(2.0, (pct / 100.0) * circ - gap)
-        dash_offset_final = -offset_acc
-        begin_s = f"{0.10 + idx * 0.12:.2f}s"
+        dash_offset = -offset_acc
+        begin_s = f"{0.08 + idx * 0.05:.2f}s"
         donut_segs.append(
-            f'    <circle cx="{cx}" cy="{cy}" r="{r}" fill="none" stroke="{col}" stroke-width="15" '
-            f'stroke-dasharray="{seg_len:.2f} {circ:.2f}" stroke-dashoffset="{dash_offset_final:.2f}" '
+            f'    <circle cx="{cx}" cy="{cy}" r="{r}" fill="none" stroke="{col}" stroke-width="12" '
+            f'stroke-dasharray="{seg_len:.2f} {circ:.2f}" stroke-dashoffset="{dash_offset:.2f}" '
             f'transform="rotate(-90 {cx} {cy})">\n'
-            f'      <animate attributeName="stroke-dasharray" from="0 {circ:.2f}" to="{seg_len:.2f} {circ:.2f}" '
-            f'dur="0.75s" begin="{begin_s}" fill="freeze"/>\n'
+            f'      <animate attributeName="stroke-dasharray" values="0 {circ:.2f};{seg_len:.2f} {circ:.2f}" '
+            f'calcMode="spline" keyTimes="0;1" keySplines="0.22 1 0.36 1" '
+            f'dur="0.6s" begin="{begin_s}" fill="freeze"/>\n'
             f'    </circle>'
         )
         offset_acc += (pct / 100.0) * circ
 
-        ry = 122 + idx * 25
+        # 24px row rhythm starting at y=124 (all 4px multiples)
+        ry = 124 + idx * 24
         legend_rows.append(
             f'  <g>\n'
-            f'    <animate attributeName="opacity" from="0.25" to="1" dur="0.45s" begin="{begin_s}" fill="freeze"/>\n'
-            f'    <rect x="642" y="{ry - 10}" width="11" height="11" rx="2.5" fill="{col}"/>\n'
-            f'    <text x="660" y="{ry}" fill="{body_col}" font-family="system-ui, -apple-system, \'Segoe UI\', sans-serif" font-size="12" font-weight="500">{name}</text>\n'
-            f'    <text x="774" y="{ry}" text-anchor="end" fill="{muted_col}" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11">{pct:.0f}%</text>\n'
+            f'    <rect x="628" y="{ry - 9}" width="8" height="8" rx="2" fill="{col}"/>\n'
+            f'    <text x="644" y="{ry}" fill="{t["secondary"]}" font-family="{sans}" font-size="13" font-weight="400">{name}</text>\n'
+            f'    <text x="780" y="{ry}" text-anchor="end" fill="{t["muted"]}" font-family="{mono}" font-size="12" font-weight="400">{pct:.0f}%</text>\n'
             f'  </g>'
         )
 
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 280" width="960" height="280">
+    bevel_hero = (
+        f'  <line x1="16" y1="1.5" x2="944" y2="1.5" stroke="{t["hairline"]}" stroke-opacity="{t["bevel_op"]}" stroke-width="1"/>'
+        if is_dark else ""
+    )
+    bevel_inner = (
+        f'  <line x1="616" y1="65" x2="928" y2="65" stroke="{t["hairline"]}" stroke-opacity="{t["bevel_op"]}" stroke-width="1"/>'
+        if is_dark else ""
+    )
+
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 272" width="960" height="272">
   <title>{DISPLAY_NAME} — Applied AI Engineer</title>
-  <defs>
-    <pattern id="grid-{theme}" width="24" height="24" patternUnits="userSpaceOnUse">
-      <path d="M 24 0 L 0 0 0 24" fill="none" stroke="{grid}" stroke-width="0.8"/>
-    </pattern>
-    <linearGradient id="accent-line-{theme}" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="{accent1}"/>
-      <stop offset="50%" stop-color="{accent2}"/>
-      <stop offset="100%" stop-color="{accent3}"/>
-    </linearGradient>
-    <linearGradient id="term-bg-{theme}" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="{bg1}"/>
-      <stop offset="100%" stop-color="{bg2}"/>
-    </linearGradient>
-    <clipPath id="hero-clip-{theme}">
-      <rect x="0" y="0" width="960" height="280" rx="14"/>
-    </clipPath>
-  </defs>
 
-  <g clip-path="url(#hero-clip-{theme})">
-    <rect x="0" y="0" width="960" height="280" fill="url(#term-bg-{theme})"/>
-    <rect x="0" y="0" width="960" height="280" fill="url(#grid-{theme})" opacity="{"0.7" if is_dark else "0.85"}"/>
-    <rect x="0" y="0" width="960" height="3.5" fill="url(#accent-line-{theme})"/>
-  </g>
-  <rect x="1" y="1" width="958" height="278" rx="13" fill="none" stroke="{border}" stroke-width="1.5"/>
+  <!-- Quiet tinted Ink surface, 16px outer radius, 8% hairline, subtle dark top bevel -->
+  <rect x="0.5" y="0.5" width="959" height="271" rx="16" fill="{t["bg"]}" stroke="{t["hairline"]}" stroke-opacity="{t["hair_op"]}" stroke-width="1"/>
+{bevel_hero}
 
-  <circle cx="28" cy="26" r="5.5" fill="#ef4444" opacity="0.85"/>
-  <circle cx="48" cy="26" r="5.5" fill="#f59e0b" opacity="0.85"/>
-  <circle cx="68" cy="26" r="5.5" fill="#10b981" opacity="0.85"/>
-  <text x="480" y="30" text-anchor="middle" fill="{muted_col}" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12">adarsh@new-delhi — ~/applied-ai — zsh</text>
-  <line x1="16" y1="44" x2="944" y2="44" stroke="{divider}" stroke-width="1"/>
+  <!-- Quiet terminal header bar (48px height, zero macOS traffic-light clutter) -->
+  <text x="24" y="29" fill="{t["muted"]}" font-family="{mono}" font-size="12" font-weight="400">~/adarsh</text>
+  <text x="936" y="29" text-anchor="end" fill="{t["muted"]}" font-family="{mono}" font-size="12" font-weight="400">New Delhi, India</text>
+  <line x1="24" y1="48" x2="936" y2="48" stroke="{t["hairline"]}" stroke-opacity="{t["hair_op"]}" stroke-width="1"/>
 
-  <text x="34" y="76" fill="{accent1}" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" font-weight="600">$ whoami</text>
-  <text x="34" y="116" fill="{title_col}" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="36" font-weight="800" letter-spacing="-0.8">{DISPLAY_NAME}</text>
-  <text x="34" y="142" fill="{sub_col}" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="15" font-weight="500">Applied AI Engineer - BCA (AI/ML) @ BVIMR</text>
+  <!-- Left column: Identity & focus (weights 400-500, strict 4px/8px vertical rhythm) -->
+  <text x="24" y="100" fill="{t["text"]}" font-family="{sans}" font-size="32" font-weight="500" letter-spacing="-0.64">{DISPLAY_NAME}</text>
+  <text x="24" y="128" fill="{t["secondary"]}" font-family="{sans}" font-size="15" font-weight="400">Applied AI Engineer - BCA (AI/ML) @ BVIMR</text>
 
-  <text x="34" y="176" fill="{accent3}" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5">→</text>
-  <text x="52" y="176" fill="{body_col}" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5">Building reliable and cost-efficient <tspan fill="{accent1}" font-weight="600">LLMs</tspan> and <tspan fill="{accent3}" font-weight="600">Agents</tspan>.</text>
+  <!-- Three focus lines: quiet single accent arrow, calm body copy, zero trailing periods -->
+  <text x="24" y="168" fill="{t["accent"]}" font-family="{mono}" font-size="13" font-weight="400">→</text>
+  <text x="44" y="168" fill="{t["secondary"]}" font-family="{mono}" font-size="13" font-weight="400">Building reliable and cost-efficient LLMs and Agents</text>
 
-  <text x="34" y="200" fill="{accent2}" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5">→</text>
-  <text x="52" y="200" fill="{body_col}" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5">Python, FastAPI, Docker, LangChain, LangGraph, Agentic AI</text>
+  <text x="24" y="196" fill="{t["accent"]}" font-family="{mono}" font-size="13" font-weight="400">→</text>
+  <text x="44" y="196" fill="{t["secondary"]}" font-family="{mono}" font-size="13" font-weight="400">Python, FastAPI, Docker, LangChain, LangGraph, Agentic AI</text>
 
-  <text x="34" y="224" fill="{accent1}" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5">→</text>
-  <text x="52" y="224" fill="{body_col}" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5">Learning every single day <tspan fill="{muted_col}">(Better than yesterday)</tspan></text>
+  <text x="24" y="224" fill="{t["accent"]}" font-family="{mono}" font-size="13" font-weight="400">→</text>
+  <text x="44" y="224" fill="{t["muted"]}" font-family="{mono}" font-size="13" font-weight="400">Learning every single day (Better than yesterday)</text>
 
-  <text x="34" y="252" fill="{accent1}" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" font-weight="600">$</text>
-  <text x="52" y="252" fill="{muted_col}" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5">pytest -q &amp;&amp; git push origin main</text>
-  <rect x="302" y="240" width="8" height="14" rx="1.5" fill="{accent1}">
-    <animate attributeName="opacity" values="1;1;0;0" dur="1.1s" repeatCount="indefinite"/>
-  </rect>
-
-  <rect x="626" y="60" width="310" height="196" rx="11" fill="{card_bg}" stroke="{card_border}" stroke-width="1.2"/>
-  <circle cx="646" cy="82" r="4" fill="{accent3}">
-    <animate attributeName="opacity" values="1;0.35;1" dur="2.2s" repeatCount="indefinite"/>
-  </circle>
-  <text x="658" y="86" fill="{title_col}" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="700">TOP LANGUAGES BY COMMIT</text>
-  <line x1="640" y1="98" x2="922" y2="98" stroke="{divider}" stroke-width="1"/>
+  <!-- Right column: Moment 1 — Top languages by commit (concentric 8px inner card) -->
+  <rect x="608" y="64" width="328" height="184" rx="8" fill="{t["card"]}" stroke="{t["hairline"]}" stroke-opacity="{t["hair_op"]}" stroke-width="1"/>
+{bevel_inner}
+  <text x="628" y="92" fill="{t["text"]}" font-family="{sans}" font-size="13" font-weight="500">Top languages by commit</text>
+  <line x1="628" y1="104" x2="916" y2="104" stroke="{t["hairline"]}" stroke-opacity="{t["hair_op"]}" stroke-width="1"/>
 
 {chr(10).join(legend_rows)}
 
+  <!-- Animated Donut (one-shot ease-out sweep, zero infinite spinning rings) -->
   <g>
-    <circle cx="{cx}" cy="{cy}" r="58" fill="none" stroke="{accent1}" stroke-width="1" stroke-dasharray="14 26 6 34" opacity="0.45">
-      <animateTransform attributeName="transform" type="rotate" from="0 {cx} {cy}" to="360 {cx} {cy}" dur="22s" repeatCount="indefinite"/>
-    </circle>
-    <circle cx="{cx}" cy="{cy}" r="{r}" fill="none" stroke="{ring_track}" stroke-width="15"/>
+    <circle cx="{cx}" cy="{cy}" r="{r}" fill="none" stroke="{t["track"]}" stroke-width="12"/>
 {chr(10).join(donut_segs)}
-    <text x="{cx}" y="{cy - 2}" text-anchor="middle" fill="{title_col}" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="15" font-weight="800">TOP {len(langs)}</text>
-    <text x="{cx}" y="{cy + 13}" text-anchor="middle" fill="{muted_col}" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="8.5" letter-spacing="0.8">COMMITS</text>
+    <text x="{cx}" y="{cy - 2}" text-anchor="middle" fill="{t["text"]}" font-family="{mono}" font-size="14" font-weight="500">{len(langs)}</text>
+    <text x="{cx}" y="{cy + 14}" text-anchor="middle" fill="{t["muted"]}" font-family="{sans}" font-size="11" font-weight="400">languages</text>
   </g>
 </svg>
 """
@@ -292,29 +290,20 @@ def build_contributions_svg(
     joined_label: str,
     monthly: list[tuple[str, int]],
 ) -> str:
+    t = INK[theme]
     is_dark = theme == "dark"
-    bg1 = "#0d1117" if is_dark else "#f8fafc"
-    bg2 = "#111827" if is_dark else "#f1f5f9"
-    border = "#30363d" if is_dark else "#cbd5e1"
-    divider = "#1e293b" if is_dark else "#e2e8f0"
-    grid_line = "#1e293b" if is_dark else "#e2e8f0"
-    pill_bg = "#0b1120" if is_dark else "#ffffff"
-    pill_border = "#1e293b" if is_dark else "#cbd5e1"
-    title_col = "#f8fafc" if is_dark else "#0f172a"
-    body_col = "#cbd5e1" if is_dark else "#334155"
-    muted_col = "#64748b"
-    accent1 = "#38bdf8" if is_dark else "#2563eb"
-    accent2 = "#818cf8" if is_dark else "#6366f1"
-    accent3 = "#34d399" if is_dark else "#059669"
+    sans = "Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"
+    mono = "'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
 
-    # Chart bounding box (right side of 960x244 card)
-    x0, x1 = 336.0, 902.0
-    y_top, y_bot = 58.0, 198.0
+    # Outer panel: 960 x 240, rx=16, 24px outer padding
+    # Left column (x=24..280, w=256): Title + 3 pure-number stat rows (48px each, 8px gap)
+    # Right column (x=312..904): Main chart spanning ~2/3 width (Unslop chart hierarchy rule)
+    x0, x1 = 328.0, 896.0
+    y_top, y_bot = 68.0, 196.0
     chart_w = x1 - x0
     chart_h = y_bot - y_top
 
-    max_val = max((v for _, v in monthly), default=10)
-    # Round ceiling cleanly to next multiple of 20
+    max_val = max((v for _, v in monthly), default=20)
     y_max = max(40, int(math.ceil(max_val / 20.0) * 20))
 
     n = len(monthly)
@@ -327,133 +316,157 @@ def build_contributions_svg(
     line_d = smooth_spline_path(pts)
     area_d = f"{line_d} L {pts[-1][0]:.1f} {y_bot:.1f} L {pts[0][0]:.1f} {y_bot:.1f} Z"
 
-    # Peak point for glowing callout
     peak_idx = max(range(n), key=lambda i: monthly[i][1])
     peak_x, peak_y = pts[peak_idx]
-    peak_label, peak_val = monthly[peak_idx]
-    # Keep tooltip inside chart horizontally
-    tip_w = 88
-    tip_x = min(max(peak_x - tip_w / 2, x0 + 6), x1 - tip_w - 6)
-    tip_y = max(24.0, peak_y - 32.0)
+    peak_month, peak_val = monthly[peak_idx]
 
-    # Horizontal dashed gridlines & Y ticks (4 levels)
+    # Quiet peak annotation positioned cleanly without clutter
+    tip_x = min(max(peak_x, x0 + 44), x1 - 44)
+    tip_y = max(56.0, peak_y - 14.0)
+
+    # 4 horizontal hairline grid levels
     grid_svg = []
     for step in range(5):
         frac = step / 4.0
         gy = y_bot - frac * chart_h
         val_lbl = int(round(frac * y_max))
-        dash = "" if step == 0 else ' stroke-dasharray="3 5"'
+        dash = "" if step == 0 else ' stroke-dasharray="2 4"'
         grid_svg.append(
-            f'  <line x1="{x0:.1f}" y1="{gy:.1f}" x2="{x1:.1f}" y2="{gy:.1f}" stroke="{grid_line}" stroke-width="1"{dash}/>\n'
-            f'  <text x="{x1 + 10:.1f}" y="{gy + 3.5:.1f}" fill="{muted_col}" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10">{val_lbl}</text>'
+            f'  <line x1="{x0:.1f}" y1="{gy:.1f}" x2="{x1:.1f}" y2="{gy:.1f}" stroke="{t["hairline"]}" stroke-opacity="{t["hair_op"]}" stroke-width="1"{dash}/>\n'
+            f'  <text x="{x1 + 12:.1f}" y="{gy + 4:.1f}" fill="{t["muted"]}" font-family="{mono}" font-size="11" font-weight="400">{val_lbl}</text>'
         )
 
     # X-axis labels (every 2nd month + last)
     x_labels = []
     for i, (lbl, _) in enumerate(monthly):
         if i % 2 == 0 or i == n - 1:
-            px = pts[i][0]
-            short_lbl = lbl.split()[0]
             x_labels.append(
-                f'  <text x="{px:.1f}" y="{y_bot + 19:.1f}" text-anchor="middle" fill="{muted_col}" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10">{short_lbl}</text>'
+                f'  <text x="{pts[i][0]:.1f}" y="{y_bot + 20:.1f}" text-anchor="middle" fill="{t["muted"]}" font-family="{mono}" font-size="11" font-weight="400">{lbl}</text>'
             )
 
-    # Subtle dots on every non-zero point
-    dots_svg = []
-    for i, (_, val) in enumerate(monthly):
-        if val <= 0 or i == peak_idx:
-            continue
-        px, py = pts[i]
-        dots_svg.append(
-            f'  <circle cx="{px:.1f}" cy="{py:.1f}" r="2.8" fill="{bg1}" stroke="{accent1}" stroke-width="1.8"/>'
+    bevel_outer = (
+        f'  <line x1="16" y1="1.5" x2="944" y2="1.5" stroke="{t["hairline"]}" stroke-opacity="{t["bevel_op"]}" stroke-width="1"/>'
+        if is_dark else ""
+    )
+
+    # Three pure-typography stat cards (no decorative bars, no icons, weights 400-500, 8px concentric radius)
+    stat_rows = [
+        (72,  f"{total_contribs:,}", "Contributions"),
+        (124, f"{public_repos}",     "Public repos"),
+        (176, joined_label,          "Active since"),
+    ]
+    stats_svg = []
+    for sy, fig, lbl in stat_rows:
+        bevel_row = (
+            f'  <line x1="32" y1="{sy + 1}" x2="272" y2="{sy + 1}" stroke="{t["hairline"]}" stroke-opacity="0.08" stroke-width="1"/>\n'
+            if is_dark else ""
+        )
+        stats_svg.append(
+            f'  <rect x="24" y="{sy}" width="256" height="44" rx="8" fill="{t["card"]}" stroke="{t["hairline"]}" stroke-opacity="{t["hair_op"]}" stroke-width="1"/>\n'
+            f'{bevel_row}'
+            f'  <text x="40" y="{sy + 27}" fill="{t["text"]}" font-family="{mono}" font-size="16" font-weight="500">{fig}</text>\n'
+            f'  <text x="264" y="{sy + 26}" text-anchor="end" fill="{t["muted"]}" font-family="{sans}" font-size="12" font-weight="400">{lbl}</text>'
         )
 
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 244" width="960" height="244">
-  <title>{DISPLAY_NAME} — GitHub Contributions</title>
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 240" width="960" height="240">
+  <title>{DISPLAY_NAME} — Contributions</title>
   <defs>
-    <linearGradient id="contrib-bg-{theme}" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="{bg1}"/>
-      <stop offset="100%" stop-color="{bg2}"/>
+    <!-- Single-accent calm vertical fade (zero multi-hue gradients) -->
+    <linearGradient id="area-wash-{theme}" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="{t["accent"]}" stop-opacity="{"0.16" if is_dark else "0.12"}"/>
+      <stop offset="100%" stop-color="{t["accent"]}" stop-opacity="0.0"/>
     </linearGradient>
-    <linearGradient id="contrib-stroke-{theme}" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="{accent1}"/>
-      <stop offset="55%" stop-color="{accent2}"/>
-      <stop offset="100%" stop-color="{accent3}"/>
-    </linearGradient>
-    <linearGradient id="contrib-fill-{theme}" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="{accent1}" stop-opacity="{"0.34" if is_dark else "0.24"}"/>
-      <stop offset="60%" stop-color="{accent2}" stop-opacity="{"0.10" if is_dark else "0.08"}"/>
-      <stop offset="100%" stop-color="{accent3}" stop-opacity="0.0"/>
-    </linearGradient>
-    <clipPath id="contrib-clip-{theme}">
-      <rect x="0" y="0" width="960" height="244" rx="14"/>
-    </clipPath>
   </defs>
 
-  <g clip-path="url(#contrib-clip-{theme})">
-    <rect x="0" y="0" width="960" height="244" fill="url(#contrib-bg-{theme})"/>
-    <rect x="0" y="0" width="960" height="2.5" fill="url(#contrib-stroke-{theme})" opacity="0.85"/>
-  </g>
-  <rect x="1" y="1" width="958" height="242" rx="13" fill="none" stroke="{border}" stroke-width="1.5"/>
+  <rect x="0.5" y="0.5" width="959" height="239" rx="16" fill="{t["bg"]}" stroke="{t["hairline"]}" stroke-opacity="{t["hair_op"]}" stroke-width="1"/>
+{bevel_outer}
 
-  <!-- Left panel: Identity (Name ONLY, no username) & Modern Metric Tiles -->
-  <circle cx="38" cy="36" r="4" fill="{accent3}">
-    <animate attributeName="opacity" values="1;0.35;1" dur="2.2s" repeatCount="indefinite"/>
-  </circle>
-  <text x="50" y="40" fill="{title_col}" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="18" font-weight="700" letter-spacing="-0.3">{DISPLAY_NAME}</text>
-  <text x="34" y="60" fill="{muted_col}" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" letter-spacing="0.5">GITHUB ACTIVITY · 12 MONTHS</text>
+  <!-- Left column: Name only (no username) + quiet sentence-case sublabel -->
+  <text x="24" y="40" fill="{t["text"]}" font-family="{sans}" font-size="18" font-weight="500" letter-spacing="-0.2">{DISPLAY_NAME}</text>
+  <text x="24" y="58" fill="{t["muted"]}" font-family="{sans}" font-size="12" font-weight="400">GitHub activity over the last 12 months</text>
 
-  <!-- Metric 1: Contributions -->
-  <rect x="34" y="76" width="264" height="44" rx="9" fill="{pill_bg}" stroke="{pill_border}" stroke-width="1"/>
-  <rect x="46" y="88" width="4" height="20" rx="2" fill="{accent1}"/>
-  <text x="60" y="103" fill="{title_col}" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="17" font-weight="800">{total_contribs:,}</text>
-  <text x="284" y="102" text-anchor="end" fill="{muted_col}" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11.5">Contributions</text>
+{chr(10).join(stats_svg)}
 
-  <!-- Metric 2: Public Repos -->
-  <rect x="34" y="128" width="264" height="44" rx="9" fill="{pill_bg}" stroke="{pill_border}" stroke-width="1"/>
-  <rect x="46" y="140" width="4" height="20" rx="2" fill="{accent2}"/>
-  <text x="60" y="155" fill="{title_col}" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="17" font-weight="800">{public_repos}</text>
-  <text x="284" y="154" text-anchor="end" fill="{muted_col}" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11.5">Public Repos</text>
+  <!-- Vertical hairline divider -->
+  <line x1="304" y1="24" x2="304" y2="216" stroke="{t["hairline"]}" stroke-opacity="{t["hair_op"]}" stroke-width="1"/>
 
-  <!-- Metric 3: Joined -->
-  <rect x="34" y="180" width="264" height="44" rx="9" fill="{pill_bg}" stroke="{pill_border}" stroke-width="1"/>
-  <rect x="46" y="192" width="4" height="20" rx="2" fill="{accent3}"/>
-  <text x="60" y="207" fill="{title_col}" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14.5" font-weight="700">{joined_label}</text>
-  <text x="284" y="206" text-anchor="end" fill="{muted_col}" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11.5">Active Since</text>
-
-  <!-- Vertical separator -->
-  <line x1="316" y1="24" x2="316" y2="220" stroke="{divider}" stroke-width="1"/>
-
-  <!-- Right panel: Smooth Animated Area Spline -->
-  <text x="336" y="38" fill="{body_col}" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="600" letter-spacing="0.4">MONTHLY CONTRIBUTION VELOCITY</text>
-  <text x="902" y="38" text-anchor="end" fill="{muted_col}" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5">last 12 months</text>
+  <!-- Right column: Moment 2 — Single-accent monotone contribution spline -->
+  <text x="328" y="40" fill="{t["text"]}" font-family="{sans}" font-size="13" font-weight="500">Monthly contributions</text>
+  <text x="896" y="40" text-anchor="end" fill="{t["muted"]}" font-family="{mono}" font-size="12" font-weight="400">Peak {peak_val} in {peak_month}</text>
 
 {chr(10).join(grid_svg)}
 
-  <!-- Gradient area fill -->
-  <path d="{area_d}" fill="url(#contrib-fill-{theme})">
-    <animate attributeName="opacity" from="0.2" to="1" dur="0.9s" fill="freeze"/>
+  <!-- Single-hue wash -->
+  <path d="{area_d}" fill="url(#area-wash-{theme})">
+    <animate attributeName="opacity" values="0;1" calcMode="spline" keyTimes="0;1" keySplines="0.22 1 0.36 1" dur="0.7s" fill="freeze"/>
   </path>
 
-  <!-- Animated spline stroke -->
-  <path d="{line_d}" fill="none" stroke="url(#contrib-stroke-{theme})" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1400" stroke-dashoffset="0">
-    <animate attributeName="stroke-dashoffset" from="1400" to="0" dur="1.3s" fill="freeze"/>
+  <!-- Crisp single-accent spline (one-shot ease-out draw-in, zero infinite pulsing) -->
+  <path d="{line_d}" fill="none" stroke="{t["accent"]}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1400" stroke-dashoffset="0">
+    <animate attributeName="stroke-dashoffset" values="1400;0" calcMode="spline" keyTimes="0;1" keySplines="0.22 1 0.36 1" dur="0.9s" fill="freeze"/>
   </path>
 
-{chr(10).join(dots_svg)}
-
-  <!-- Glowing peak beacon + pill label -->
-  <circle cx="{peak_x:.1f}" cy="{peak_y:.1f}" r="9" fill="{accent3}" opacity="0.22">
-    <animate attributeName="r" values="6;13;6" dur="2.6s" repeatCount="indefinite"/>
-    <animate attributeName="opacity" values="0.32;0.08;0.32" dur="2.6s" repeatCount="indefinite"/>
-  </circle>
-  <circle cx="{peak_x:.1f}" cy="{peak_y:.1f}" r="4.2" fill="{accent3}" stroke="{bg1}" stroke-width="2"/>
-  <rect x="{tip_x:.1f}" y="{tip_y:.1f}" width="{tip_w}" height="21" rx="6" fill="{pill_bg}" stroke="{accent3}" stroke-width="1"/>
-  <text x="{tip_x + tip_w / 2:.1f}" y="{tip_y + 14:.1f}" text-anchor="middle" fill="{title_col}" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" font-weight="700">{peak_val} · {peak_label.split()[0]}</text>
+  <!-- Quiet peak point marker -->
+  <circle cx="{peak_x:.1f}" cy="{peak_y:.1f}" r="4" fill="{t["accent"]}" stroke="{t["bg"]}" stroke-width="2"/>
+  <text x="{tip_x:.1f}" y="{tip_y:.1f}" text-anchor="middle" fill="{t["secondary"]}" font-family="{mono}" font-size="11" font-weight="500">{peak_val}</text>
 
 {chr(10).join(x_labels)}
 </svg>
 """
+
+
+def build_social_badges() -> None:
+    """Emit three cohesive, theme-aware social badges on the exact Ink ramp (uniform height 28px,
+    6px radius, 1:2 optical padding, 14px muted icons in one stroke family, weight 500)."""
+    sans = "Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"
+
+    # 1. LinkedIn (width 104, height 28)
+    # 2. Email (width 218, height 28)
+    # 3. Location (width 144, height 28)
+    specs = [
+        (
+            "badge-linkedin",
+            104,
+            "LinkedIn",
+            # Clean 14x14 monochrome LinkedIn glyph (even-odd)
+            '<path fill="{icon}" fill-rule="evenodd" clip-rule="evenodd" d="M13.5 7h11a1.5 1.5 0 0 1 1.5 1.5v11a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 12 19.5v-11A1.5 1.5 0 0 1 13.5 7zm2.4 4.7a1.05 1.05 0 1 0 0-2.1 1.05 1.05 0 0 0 0 2.1zm-.9 1.2v5.1h1.8v-5.1H15zm3.1 0v5.1h1.8v-2.7c0-.72.14-1.42 1.04-1.42.88 0 .9.82.9 1.46V18h1.8v-3.02c0-1.48-.32-2.62-2.05-2.62-.83 0-1.39.46-1.62.89h-.02v-.74h-1.85z"/>',
+        ),
+        (
+            "badge-email",
+            218,
+            "adarshshukla4312@gmail.com",
+            # Clean Lucide-style 14x14 mail outline (stroke 1.5)
+            '<rect x="12" y="9" width="14" height="10" rx="2" fill="none" stroke="{icon}" stroke-width="1.5"/>'
+            '<path d="M12.8 10.2 L19 14.8 L25.2 10.2" fill="none" stroke="{icon}" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>',
+        ),
+        (
+            "badge-location",
+            142,
+            "New Delhi, India",
+            # Clean Lucide-style 14x14 map-pin outline (stroke 1.5)
+            '<path d="M19 20.5s5-4.1 5-8a5 5 0 1 0-10 0c0 3.9 5 8 5 8Z" fill="none" stroke="{icon}" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>'
+            '<circle cx="19" cy="12.5" r="1.6" fill="none" stroke="{icon}" stroke-width="1.5"/>',
+        ),
+    ]
+
+    for base, w, label, icon_tpl in specs:
+        for theme in ("dark", "light"):
+            t = INK[theme]
+            is_dark = theme == "dark"
+            bevel = (
+                f'  <line x1="6" y1="1.2" x2="{w - 6}" y2="1.2" stroke="{t["hairline"]}" stroke-opacity="0.10" stroke-width="1"/>\n'
+                if is_dark else ""
+            )
+            svg = (
+                f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} 28" width="{w}" height="28">\n'
+                f'  <title>{label}</title>\n'
+                f'  <rect x="0.5" y="0.5" width="{w - 1}" height="27" rx="6" fill="{t["card"]}" stroke="{t["hairline"]}" stroke-opacity="{t["hair_op"]}" stroke-width="1"/>\n'
+                f'{bevel}'
+                f'  {icon_tpl.format(icon=t["muted"])}\n'
+                f'  <text x="34" y="18" fill="{t["secondary"]}" font-family="{sans}" font-size="12" font-weight="500">{label}</text>\n'
+                f'</svg>\n'
+            )
+            (ASSETS / f"{base}-{theme}.svg").write_text(svg, encoding="utf-8")
 
 
 def main() -> None:
@@ -475,7 +488,8 @@ def main() -> None:
             build_contributions_svg(theme, total_contribs, public_repos, joined_label, monthly),
             encoding="utf-8",
         )
-    print(f"Updated hero & contributions SVGs ({total_contribs} contribs, {public_repos} repos, top={[l[0] for l in langs]}).")
+    build_social_badges()
+    print(f"Updated unslopped profile SVGs ({total_contribs} contribs, {public_repos} repos, top={[l[0] for l in langs]}).")
 
 
 if __name__ == "__main__":

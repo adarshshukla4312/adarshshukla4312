@@ -1,114 +1,80 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 280" width="960" height="280">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 272" width="960" height="272">
   <title>Adarsh Shukla — Applied AI Engineer</title>
-  <defs>
-    <pattern id="grid-light" width="24" height="24" patternUnits="userSpaceOnUse">
-      <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#e2e8f0" stroke-width="0.8"/>
-    </pattern>
-    <linearGradient id="accent-line-light" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#2563eb"/>
-      <stop offset="50%" stop-color="#6366f1"/>
-      <stop offset="100%" stop-color="#059669"/>
-    </linearGradient>
-    <linearGradient id="term-bg-light" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#f8fafc"/>
-      <stop offset="100%" stop-color="#f1f5f9"/>
-    </linearGradient>
-    <clipPath id="hero-clip-light">
-      <rect x="0" y="0" width="960" height="280" rx="14"/>
-    </clipPath>
-  </defs>
 
-  <g clip-path="url(#hero-clip-light)">
-    <rect x="0" y="0" width="960" height="280" fill="url(#term-bg-light)"/>
-    <rect x="0" y="0" width="960" height="280" fill="url(#grid-light)" opacity="0.85"/>
-    <rect x="0" y="0" width="960" height="3.5" fill="url(#accent-line-light)"/>
-  </g>
-  <rect x="1" y="1" width="958" height="278" rx="13" fill="none" stroke="#cbd5e1" stroke-width="1.5"/>
+  <!-- Quiet tinted Ink surface, 16px outer radius, 8% hairline, subtle dark top bevel -->
+  <rect x="0.5" y="0.5" width="959" height="271" rx="16" fill="#f5f7fa" stroke="#111827" stroke-opacity="0.09" stroke-width="1"/>
 
-  <circle cx="28" cy="26" r="5.5" fill="#ef4444" opacity="0.85"/>
-  <circle cx="48" cy="26" r="5.5" fill="#f59e0b" opacity="0.85"/>
-  <circle cx="68" cy="26" r="5.5" fill="#10b981" opacity="0.85"/>
-  <text x="480" y="30" text-anchor="middle" fill="#64748b" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12">adarsh@new-delhi — ~/applied-ai — zsh</text>
-  <line x1="16" y1="44" x2="944" y2="44" stroke="#e2e8f0" stroke-width="1"/>
 
-  <text x="34" y="76" fill="#2563eb" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" font-weight="600">$ whoami</text>
-  <text x="34" y="116" fill="#0f172a" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="36" font-weight="800" letter-spacing="-0.8">Adarsh Shukla</text>
-  <text x="34" y="142" fill="#475569" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="15" font-weight="500">Applied AI Engineer - BCA (AI/ML) @ BVIMR</text>
+  <!-- Quiet terminal header bar (48px height, zero macOS traffic-light clutter) -->
+  <text x="24" y="29" fill="#6b7487" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="400">~/adarsh</text>
+  <text x="936" y="29" text-anchor="end" fill="#6b7487" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="400">New Delhi, India</text>
+  <line x1="24" y1="48" x2="936" y2="48" stroke="#111827" stroke-opacity="0.09" stroke-width="1"/>
 
-  <text x="34" y="176" fill="#059669" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5">→</text>
-  <text x="52" y="176" fill="#334155" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5">Building reliable and cost-efficient <tspan fill="#2563eb" font-weight="600">LLMs</tspan> and <tspan fill="#059669" font-weight="600">Agents</tspan>.</text>
+  <!-- Left column: Identity & focus (weights 400-500, strict 4px/8px vertical rhythm) -->
+  <text x="24" y="100" fill="#111827" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="32" font-weight="500" letter-spacing="-0.64">Adarsh Shukla</text>
+  <text x="24" y="128" fill="#4b5565" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="15" font-weight="400">Applied AI Engineer - BCA (AI/ML) @ BVIMR</text>
 
-  <text x="34" y="200" fill="#6366f1" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5">→</text>
-  <text x="52" y="200" fill="#334155" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5">Python, FastAPI, Docker, LangChain, LangGraph, Agentic AI</text>
+  <!-- Three focus lines: quiet single accent arrow, calm body copy, zero trailing periods -->
+  <text x="24" y="168" fill="#1d4ed8" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" font-weight="400">→</text>
+  <text x="44" y="168" fill="#4b5565" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" font-weight="400">Building reliable and cost-efficient LLMs and Agents</text>
 
-  <text x="34" y="224" fill="#2563eb" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5">→</text>
-  <text x="52" y="224" fill="#334155" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5">Learning every single day <tspan fill="#64748b">(Better than yesterday)</tspan></text>
+  <text x="24" y="196" fill="#1d4ed8" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" font-weight="400">→</text>
+  <text x="44" y="196" fill="#4b5565" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" font-weight="400">Python, FastAPI, Docker, LangChain, LangGraph, Agentic AI</text>
 
-  <text x="34" y="252" fill="#2563eb" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" font-weight="600">$</text>
-  <text x="52" y="252" fill="#64748b" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5">pytest -q &amp;&amp; git push origin main</text>
-  <rect x="302" y="240" width="8" height="14" rx="1.5" fill="#2563eb">
-    <animate attributeName="opacity" values="1;1;0;0" dur="1.1s" repeatCount="indefinite"/>
-  </rect>
+  <text x="24" y="224" fill="#1d4ed8" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" font-weight="400">→</text>
+  <text x="44" y="224" fill="#6b7487" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" font-weight="400">Learning every single day (Better than yesterday)</text>
 
-  <rect x="626" y="60" width="310" height="196" rx="11" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
-  <circle cx="646" cy="82" r="4" fill="#059669">
-    <animate attributeName="opacity" values="1;0.35;1" dur="2.2s" repeatCount="indefinite"/>
-  </circle>
-  <text x="658" y="86" fill="#0f172a" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="700">TOP LANGUAGES BY COMMIT</text>
-  <line x1="640" y1="98" x2="922" y2="98" stroke="#e2e8f0" stroke-width="1"/>
+  <!-- Right column: Moment 1 — Top languages by commit (concentric 8px inner card) -->
+  <rect x="608" y="64" width="328" height="184" rx="8" fill="#ffffff" stroke="#111827" stroke-opacity="0.09" stroke-width="1"/>
+
+  <text x="628" y="92" fill="#111827" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" font-weight="500">Top languages by commit</text>
+  <line x1="628" y1="104" x2="916" y2="104" stroke="#111827" stroke-opacity="0.09" stroke-width="1"/>
 
   <g>
-    <animate attributeName="opacity" from="0.25" to="1" dur="0.45s" begin="0.10s" fill="freeze"/>
-    <rect x="642" y="112" width="11" height="11" rx="2.5" fill="#b07219"/>
-    <text x="660" y="122" fill="#334155" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12" font-weight="500">Java</text>
-    <text x="774" y="122" text-anchor="end" fill="#64748b" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11">53%</text>
+    <rect x="628" y="115" width="8" height="8" rx="2" fill="#a36324"/>
+    <text x="644" y="124" fill="#4b5565" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" font-weight="400">Java</text>
+    <text x="780" y="124" text-anchor="end" fill="#6b7487" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="400">52%</text>
   </g>
   <g>
-    <animate attributeName="opacity" from="0.25" to="1" dur="0.45s" begin="0.22s" fill="freeze"/>
-    <rect x="642" y="137" width="11" height="11" rx="2.5" fill="#3572A5"/>
-    <text x="660" y="147" fill="#334155" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12" font-weight="500">Python</text>
-    <text x="774" y="147" text-anchor="end" fill="#64748b" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11">28%</text>
+    <rect x="628" y="139" width="8" height="8" rx="2" fill="#1d4ed8"/>
+    <text x="644" y="148" fill="#4b5565" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" font-weight="400">Python</text>
+    <text x="780" y="148" text-anchor="end" fill="#6b7487" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="400">29%</text>
   </g>
   <g>
-    <animate attributeName="opacity" from="0.25" to="1" dur="0.45s" begin="0.34s" fill="freeze"/>
-    <rect x="642" y="162" width="11" height="11" rx="2.5" fill="#3178c6"/>
-    <text x="660" y="172" fill="#334155" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12" font-weight="500">TypeScript</text>
-    <text x="774" y="172" text-anchor="end" fill="#64748b" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11">10%</text>
+    <rect x="628" y="163" width="8" height="8" rx="2" fill="#2b6cb0"/>
+    <text x="644" y="172" fill="#4b5565" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" font-weight="400">TypeScript</text>
+    <text x="780" y="172" text-anchor="end" fill="#6b7487" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="400">10%</text>
   </g>
   <g>
-    <animate attributeName="opacity" from="0.25" to="1" dur="0.45s" begin="0.46s" fill="freeze"/>
-    <rect x="642" y="187" width="11" height="11" rx="2.5" fill="#e34c26"/>
-    <text x="660" y="197" fill="#334155" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12" font-weight="500">HTML</text>
-    <text x="774" y="197" text-anchor="end" fill="#64748b" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11">8%</text>
+    <rect x="628" y="187" width="8" height="8" rx="2" fill="#b84334"/>
+    <text x="644" y="196" fill="#4b5565" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" font-weight="400">HTML</text>
+    <text x="780" y="196" text-anchor="end" fill="#6b7487" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="400">8%</text>
   </g>
   <g>
-    <animate attributeName="opacity" from="0.25" to="1" dur="0.45s" begin="0.58s" fill="freeze"/>
-    <rect x="642" y="212" width="11" height="11" rx="2.5" fill="#ca8a04"/>
-    <text x="660" y="222" fill="#334155" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12" font-weight="500">JavaScript</text>
-    <text x="774" y="222" text-anchor="end" fill="#64748b" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11">1%</text>
+    <rect x="628" y="211" width="8" height="8" rx="2" fill="#9a7b18"/>
+    <text x="644" y="220" fill="#4b5565" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" font-weight="400">JavaScript</text>
+    <text x="780" y="220" text-anchor="end" fill="#6b7487" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="400">1%</text>
   </g>
 
+  <!-- Animated Donut (one-shot ease-out sweep, zero infinite spinning rings) -->
   <g>
-    <circle cx="858" cy="174" r="58" fill="none" stroke="#2563eb" stroke-width="1" stroke-dasharray="14 26 6 34" opacity="0.45">
-      <animateTransform attributeName="transform" type="rotate" from="0 858 174" to="360 858 174" dur="22s" repeatCount="indefinite"/>
+    <circle cx="864" cy="176" r="44" fill="none" stroke="#e5e9f0" stroke-width="12"/>
+    <circle cx="864" cy="176" r="44" fill="none" stroke="#a36324" stroke-width="12" stroke-dasharray="142.19 276.46" stroke-dashoffset="-0.00" transform="rotate(-90 864 176)">
+      <animate attributeName="stroke-dasharray" values="0 276.46;142.19 276.46" calcMode="spline" keyTimes="0;1" keySplines="0.22 1 0.36 1" dur="0.6s" begin="0.08s" fill="freeze"/>
     </circle>
-    <circle cx="858" cy="174" r="46" fill="none" stroke="#e2e8f0" stroke-width="15"/>
-    <circle cx="858" cy="174" r="46" fill="none" stroke="#b07219" stroke-width="15" stroke-dasharray="151.45 289.03" stroke-dashoffset="-0.00" transform="rotate(-90 858 174)">
-      <animate attributeName="stroke-dasharray" from="0 289.03" to="151.45 289.03" dur="0.75s" begin="0.10s" fill="freeze"/>
+    <circle cx="864" cy="176" r="44" fill="none" stroke="#1d4ed8" stroke-width="12" stroke-dasharray="77.77 276.46" stroke-dashoffset="-144.59" transform="rotate(-90 864 176)">
+      <animate attributeName="stroke-dasharray" values="0 276.46;77.77 276.46" calcMode="spline" keyTimes="0;1" keySplines="0.22 1 0.36 1" dur="0.6s" begin="0.13s" fill="freeze"/>
     </circle>
-    <circle cx="858" cy="174" r="46" fill="none" stroke="#3572A5" stroke-width="15" stroke-dasharray="77.17 289.03" stroke-dashoffset="-154.05" transform="rotate(-90 858 174)">
-      <animate attributeName="stroke-dasharray" from="0 289.03" to="77.17 289.03" dur="0.75s" begin="0.22s" fill="freeze"/>
+    <circle cx="864" cy="176" r="44" fill="none" stroke="#2b6cb0" stroke-width="12" stroke-dasharray="24.69 276.46" stroke-dashoffset="-224.76" transform="rotate(-90 864 176)">
+      <animate attributeName="stroke-dasharray" values="0 276.46;24.69 276.46" calcMode="spline" keyTimes="0;1" keySplines="0.22 1 0.36 1" dur="0.6s" begin="0.18s" fill="freeze"/>
     </circle>
-    <circle cx="858" cy="174" r="46" fill="none" stroke="#3178c6" stroke-width="15" stroke-dasharray="26.30 289.03" stroke-dashoffset="-233.82" transform="rotate(-90 858 174)">
-      <animate attributeName="stroke-dasharray" from="0 289.03" to="26.30 289.03" dur="0.75s" begin="0.34s" fill="freeze"/>
+    <circle cx="864" cy="176" r="44" fill="none" stroke="#b84334" stroke-width="12" stroke-dasharray="18.33 276.46" stroke-dashoffset="-251.86" transform="rotate(-90 864 176)">
+      <animate attributeName="stroke-dasharray" values="0 276.46;18.33 276.46" calcMode="spline" keyTimes="0;1" keySplines="0.22 1 0.36 1" dur="0.6s" begin="0.23s" fill="freeze"/>
     </circle>
-    <circle cx="858" cy="174" r="46" fill="none" stroke="#e34c26" stroke-width="15" stroke-dasharray="19.37 289.03" stroke-dashoffset="-262.73" transform="rotate(-90 858 174)">
-      <animate attributeName="stroke-dasharray" from="0 289.03" to="19.37 289.03" dur="0.75s" begin="0.46s" fill="freeze"/>
+    <circle cx="864" cy="176" r="44" fill="none" stroke="#9a7b18" stroke-width="12" stroke-dasharray="2.00 276.46" stroke-dashoffset="-272.59" transform="rotate(-90 864 176)">
+      <animate attributeName="stroke-dasharray" values="0 276.46;2.00 276.46" calcMode="spline" keyTimes="0;1" keySplines="0.22 1 0.36 1" dur="0.6s" begin="0.28s" fill="freeze"/>
     </circle>
-    <circle cx="858" cy="174" r="46" fill="none" stroke="#ca8a04" stroke-width="15" stroke-dasharray="2.00 289.03" stroke-dashoffset="-284.69" transform="rotate(-90 858 174)">
-      <animate attributeName="stroke-dasharray" from="0 289.03" to="2.00 289.03" dur="0.75s" begin="0.58s" fill="freeze"/>
-    </circle>
-    <text x="858" y="172" text-anchor="middle" fill="#0f172a" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="15" font-weight="800">TOP 5</text>
-    <text x="858" y="187" text-anchor="middle" fill="#64748b" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="8.5" letter-spacing="0.8">COMMITS</text>
+    <text x="864" y="174" text-anchor="middle" fill="#111827" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14" font-weight="500">5</text>
+    <text x="864" y="190" text-anchor="middle" fill="#6b7487" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11" font-weight="400">languages</text>
   </g>
 </svg>
