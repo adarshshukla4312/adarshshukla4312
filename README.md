@@ -6,7 +6,7 @@
   </picture>
 </p>
 
-<p align="center"><a href="https://www.linkedin.com/in/adarsh-shukla4312/"><img alt="LinkedIn" src="https://img.shields.io/badge/LinkedIn-0A66C2?style=flat-square&logo=data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0iI2ZmZiI+PHBhdGggZD0iTTQuOTggMy41YzAgMS4zODEtMS4xMSAyLjUtMi40OCAyLjVTMC4wMiA0Ljg4MSAwLjAyIDMuNSAxLjEyIDEgMi41IDFzMi40OCAxLjExOSAyLjQ4IDIuNXpNNSAwSDB2MTZoNVYwaDB6bTcuOTgyIDBoLTQuOTY4djE2aDQuOTY5di04LjM5OWMwLTQuNjc3IDYuMDI5LTUuMDUyIDYuMDI5IDBWMjRoNC45ODZ2LTEwLjEzMWMwLTcuODgtOC45MjItNy41OTMtMTEuMDE2LTMuNzE0VjBoMHoiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDAsLTMpIi8+PC9zdmc+" /></a>&nbsp;<a href="mailto:adarshshukla4312@gmail.com"><img alt="Email" src="https://img.shields.io/badge/adarshshukla4312%40gmail.com-0d1117?style=flat-square&logo=gmail&logoColor=34d399" /></a>&nbsp;<a href="https://github.com/adarshshukla4312?tab=repositories"><img alt="Location" src="https://img.shields.io/badge/New_Delhi%2C_India-0d1117?style=flat-square&logo=github&logoColor=818cf8" /></a></p>
+<p align="center"><a href="https://www.linkedin.com/in/adarsh-shukla4312/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-linkedin-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/badge-linkedin-light.svg"><img height="24" alt="LinkedIn" src="assets/badge-linkedin-dark.svg" /></picture></a>&nbsp;<a href="mailto:adarshshukla4312@gmail.com"><img height="24" alt="Email" src="https://img.shields.io/badge/adarshshukla4312%40gmail.com-0d1117?style=flat-square&logo=gmail&logoColor=34d399" /></a>&nbsp;<a href="https://github.com/adarshshukla4312?tab=repositories"><img height="24" alt="Location" src="https://img.shields.io/badge/New_Delhi%2C_India-0d1117?style=flat-square&logo=github&logoColor=818cf8" /></a></p>
 
 ---
 
@@ -20,8 +20,8 @@ I've always been drawn to tech and AI out of genuine curiosity: wanting to look 
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://github-profile-summary-cards.vercel.app/api/cards/profile-details?username=adarshshukla4312&theme=github_dark">
-    <source media="(prefers-color-scheme: light)" srcset="https://github-profile-summary-cards.vercel.app/api/cards/profile-details?username=adarshshukla4312&theme=default">
-    <img alt="Adarsh Shukla — GitHub Contributions Summary" src="https://github-profile-summary-cards.vercel.app/api/cards/profile-details?username=adarshshukla4312&theme=github_dark" width="100%">
+    <source media="(prefers-color-scheme: dark)" srcset="assets/contributions-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="assets/contributions-light.svg">
+    <img alt="Adarsh Shukla — GitHub Contributions" src="assets/contributions-dark.svg" width="100%">
   </picture>
 </p>

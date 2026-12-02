@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 244" width="960" height="244">
+  <title>Adarsh Shukla — GitHub Contributions</title>
+  <defs>
+    <linearGradient id="contrib-bg-light" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f8fafc"/>
+      <stop offset="100%" stop-color="#f1f5f9"/>
+    </linearGradient>
+    <linearGradient id="contrib-stroke-light" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#2563eb"/>
+      <stop offset="55%" stop-color="#6366f1"/>
+      <stop offset="100%" stop-color="#059669"/>
+    </linearGradient>
+    <linearGradient id="contrib-fill-light" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#2563eb" stop-opacity="0.24"/>
+      <stop offset="60%" stop-color="#6366f1" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#059669" stop-opacity="0.0"/>
+    </linearGradient>
+    <clipPath id="contrib-clip-light">
+      <rect x="0" y="0" width="960" height="244" rx="14"/>
+    </clipPath>
+  </defs>
+
+  <g clip-path="url(#contrib-clip-light)">
+    <rect x="0" y="0" width="960" height="244" fill="url(#contrib-bg-light)"/>
+    <rect x="0" y="0" width="960" height="2.5" fill="url(#contrib-stroke-light)" opacity="0.85"/>
+  </g>
+  <rect x="1" y="1" width="958" height="242" rx="13" fill="none" stroke="#cbd5e1" stroke-width="1.5"/>
+
+  <!-- Left panel: Identity (Name ONLY, no username) & Modern Metric Tiles -->
+  <circle cx="38" cy="36" r="4" fill="#059669">
+    <animate attributeName="opacity" values="1;0.35;1" dur="2.2s" repeatCount="indefinite"/>
+  </circle>
+  <text x="50" y="40" fill="#0f172a" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="18" font-weight="700" letter-spacing="-0.3">Adarsh Shukla</text>
+  <text x="34" y="60" fill="#64748b" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" letter-spacing="0.5">GITHUB ACTIVITY · 12 MONTHS</text>
+
+  <!-- Metric 1: Contributions -->
+  <rect x="34" y="76" width="264" height="44" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+  <rect x="46" y="88" width="4" height="20" rx="2" fill="#2563eb"/>
+  <text x="60" y="103" fill="#0f172a" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="17" font-weight="800">424</text>
+  <text x="284" y="102" text-anchor="end" fill="#64748b" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11.5">Contributions</text>
+
+  <!-- Metric 2: Public Repos -->
+  <rect x="34" y="128" width="264" height="44" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+  <rect x="46" y="140" width="4" height="20" rx="2" fill="#6366f1"/>
+  <text x="60" y="155" fill="#0f172a" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="17" font-weight="800">24</text>
+  <text x="284" y="154" text-anchor="end" fill="#64748b" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11.5">Public Repos</text>
+
+  <!-- Metric 3: Joined -->
+  <rect x="34" y="180" width="264" height="44" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+  <rect x="46" y="192" width="4" height="20" rx="2" fill="#059669"/>
+  <text x="60" y="207" fill="#0f172a" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14.5" font-weight="700">Aug 2025</text>
+  <text x="284" y="206" text-anchor="end" fill="#64748b" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11.5">Active Since</text>
+
+  <!-- Vertical separator -->
+  <line x1="316" y1="24" x2="316" y2="220" stroke="#e2e8f0" stroke-width="1"/>
+
+  <!-- Right panel: Smooth Animated Area Spline -->
+  <text x="336" y="38" fill="#334155" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="600" letter-spacing="0.4">MONTHLY CONTRIBUTION VELOCITY</text>
+  <text x="902" y="38" text-anchor="end" fill="#64748b" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5">last 12 months</text>
+
+  <line x1="336.0" y1="198.0" x2="902.0" y2="198.0" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="912.0" y="201.5" fill="#64748b" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10">0</text>
+  <line x1="336.0" y1="163.0" x2="902.0" y2="163.0" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3 5"/>
+  <text x="912.0" y="166.5" fill="#64748b" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10">30</text>
+  <line x1="336.0" y1="128.0" x2="902.0" y2="128.0" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3 5"/>
+  <text x="912.0" y="131.5" fill="#64748b" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10">60</text>
+  <line x1="336.0" y1="93.0" x2="902.0" y2="93.0" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3 5"/>
+  <text x="912.0" y="96.5" fill="#64748b" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10">90</text>
+  <line x1="336.0" y1="58.0" x2="902.0" y2="58.0" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3 5"/>
+  <text x="912.0" y="61.5" fill="#64748b" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10">120</text>
+
+  <!-- Gradient area fill -->
+  <path d="M 336.0 145.5 C 353.2 155.6, 370.3 173.5, 387.5 175.8 C 404.6 178.2, 421.8 178.2, 438.9 178.2 C 456.1 178.2, 473.2 176.8, 490.4 174.7 C 507.5 172.5, 524.7 165.3, 541.8 165.3 C 559.0 165.3, 576.1 165.3, 593.3 165.3 C 610.4 165.3, 627.6 76.7, 644.7 76.7 C 661.9 76.7, 679.0 147.5, 696.2 163.0 C 713.3 178.5, 730.5 174.1, 747.6 179.3 C 764.8 184.6, 781.9 198.0, 799.1 198.0 C 816.2 198.0, 833.4 125.7, 850.5 125.7 C 867.7 125.7, 884.8 167.7, 902.0 188.7 L 902.0 198.0 L 336.0 198.0 Z" fill="url(#contrib-fill-light)">
+    <animate attributeName="opacity" from="0.2" to="1" dur="0.9s" fill="freeze"/>
+  </path>
+
+  <!-- Animated spline stroke -->
+  <path d="M 336.0 145.5 C 353.2 155.6, 370.3 173.5, 387.5 175.8 C 404.6 178.2, 421.8 178.2, 438.9 178.2 C 456.1 178.2, 473.2 176.8, 490.4 174.7 C 507.5 172.5, 524.7 165.3, 541.8 165.3 C 559.0 165.3, 576.1 165.3, 593.3 165.3 C 610.4 165.3, 627.6 76.7, 644.7 76.7 C 661.9 76.7, 679.0 147.5, 696.2 163.0 C 713.3 178.5, 730.5 174.1, 747.6 179.3 C 764.8 184.6, 781.9 198.0, 799.1 198.0 C 816.2 198.0, 833.4 125.7, 850.5 125.7 C 867.7 125.7, 884.8 167.7, 902.0 188.7" fill="none" stroke="url(#contrib-stroke-light)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1400" stroke-dashoffset="0">
+    <animate attributeName="stroke-dashoffset" from="1400" to="0" dur="1.3s" fill="freeze"/>
+  </path>
+
+  <circle cx="336.0" cy="145.5" r="2.8" fill="#f8fafc" stroke="#2563eb" stroke-width="1.8"/>
+  <circle cx="387.5" cy="175.8" r="2.8" fill="#f8fafc" stroke="#2563eb" stroke-width="1.8"/>
+  <circle cx="438.9" cy="178.2" r="2.8" fill="#f8fafc" stroke="#2563eb" stroke-width="1.8"/>
+  <circle cx="490.4" cy="174.7" r="2.8" fill="#f8fafc" stroke="#2563eb" stroke-width="1.8"/>
+  <circle cx="541.8" cy="165.3" r="2.8" fill="#f8fafc" stroke="#2563eb" stroke-width="1.8"/>
+  <circle cx="593.3" cy="165.3" r="2.8" fill="#f8fafc" stroke="#2563eb" stroke-width="1.8"/>
+  <circle cx="696.2" cy="163.0" r="2.8" fill="#f8fafc" stroke="#2563eb" stroke-width="1.8"/>
+  <circle cx="747.6" cy="179.3" r="2.8" fill="#f8fafc" stroke="#2563eb" stroke-width="1.8"/>
+  <circle cx="850.5" cy="125.7" r="2.8" fill="#f8fafc" stroke="#2563eb" stroke-width="1.8"/>
+  <circle cx="902.0" cy="188.7" r="2.8" fill="#f8fafc" stroke="#2563eb" stroke-width="1.8"/>
+
+  <!-- Glowing peak beacon + pill label -->
+  <circle cx="644.7" cy="76.7" r="9" fill="#059669" opacity="0.22">
+    <animate attributeName="r" values="6;13;6" dur="2.6s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0.32;0.08;0.32" dur="2.6s" repeatCount="indefinite"/>
+  </circle>
+  <circle cx="644.7" cy="76.7" r="4.2" fill="#059669" stroke="#f8fafc" stroke-width="2"/>
+  <rect x="600.7" y="44.7" width="88" height="21" rx="6" fill="#ffffff" stroke="#059669" stroke-width="1"/>
+  <text x="644.7" y="58.7" text-anchor="middle" fill="#0f172a" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" font-weight="700">104 · Jul</text>
+
+  <text x="336.0" y="217.0" text-anchor="middle" fill="#64748b" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10">Jan</text>
+  <text x="438.9" y="217.0" text-anchor="middle" fill="#64748b" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10">Mar</text>
+  <text x="541.8" y="217.0" text-anchor="middle" fill="#64748b" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10">May</text>
+  <text x="644.7" y="217.0" text-anchor="middle" fill="#64748b" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10">Jul</text>
+  <text x="747.6" y="217.0" text-anchor="middle" fill="#64748b" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10">Sep</text>
+  <text x="850.5" y="217.0" text-anchor="middle" fill="#64748b" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10">Nov</text>
+  <text x="902.0" y="217.0" text-anchor="middle" fill="#64748b" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10">Dec</text>
+</svg>
