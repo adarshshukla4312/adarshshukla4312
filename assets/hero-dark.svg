@@ -59,19 +59,19 @@
   <!-- Animated Donut (one-shot ease-out sweep, zero infinite spinning rings) -->
   <g>
     <circle cx="864" cy="176" r="44" fill="none" stroke="#1a1e28" stroke-width="12"/>
-    <circle cx="864" cy="176" r="44" fill="none" stroke="#c98a4b" stroke-width="12" stroke-dasharray="127.81 276.46" stroke-dashoffset="-0.00" transform="rotate(-90 864 176)">
-      <animate attributeName="stroke-dasharray" values="0 276.46;127.81 276.46" calcMode="spline" keyTimes="0;1" keySplines="0.22 1 0.36 1" dur="0.6s" begin="0.08s" fill="freeze"/>
+    <circle cx="864" cy="176" r="44" fill="none" stroke="#c98a4b" stroke-width="12" stroke-dasharray="127.26 276.46" stroke-dashoffset="-0.00" transform="rotate(-90 864 176)">
+      <animate attributeName="stroke-dasharray" values="0 276.46;127.26 276.46" calcMode="spline" keyTimes="0;1" keySplines="0.22 1 0.36 1" dur="0.6s" begin="0.08s" fill="freeze"/>
     </circle>
-    <circle cx="864" cy="176" r="44" fill="none" stroke="#38bdf8" stroke-width="12" stroke-dasharray="99.89 276.46" stroke-dashoffset="-130.21" transform="rotate(-90 864 176)">
-      <animate attributeName="stroke-dasharray" values="0 276.46;99.89 276.46" calcMode="spline" keyTimes="0;1" keySplines="0.22 1 0.36 1" dur="0.6s" begin="0.13s" fill="freeze"/>
+    <circle cx="864" cy="176" r="44" fill="none" stroke="#38bdf8" stroke-width="12" stroke-dasharray="100.44 276.46" stroke-dashoffset="-129.66" transform="rotate(-90 864 176)">
+      <animate attributeName="stroke-dasharray" values="0 276.46;100.44 276.46" calcMode="spline" keyTimes="0;1" keySplines="0.22 1 0.36 1" dur="0.6s" begin="0.13s" fill="freeze"/>
     </circle>
-    <circle cx="864" cy="176" r="44" fill="none" stroke="#6096d6" stroke-width="12" stroke-dasharray="19.72 276.46" stroke-dashoffset="-232.50" transform="rotate(-90 864 176)">
-      <animate attributeName="stroke-dasharray" values="0 276.46;19.72 276.46" calcMode="spline" keyTimes="0;1" keySplines="0.22 1 0.36 1" dur="0.6s" begin="0.18s" fill="freeze"/>
+    <circle cx="864" cy="176" r="44" fill="none" stroke="#6096d6" stroke-width="12" stroke-dasharray="19.44 276.46" stroke-dashoffset="-232.50" transform="rotate(-90 864 176)">
+      <animate attributeName="stroke-dasharray" values="0 276.46;19.44 276.46" calcMode="spline" keyTimes="0;1" keySplines="0.22 1 0.36 1" dur="0.6s" begin="0.18s" fill="freeze"/>
     </circle>
-    <circle cx="864" cy="176" r="44" fill="none" stroke="#cf6f61" stroke-width="12" stroke-dasharray="16.12 276.46" stroke-dashoffset="-254.62" transform="rotate(-90 864 176)">
+    <circle cx="864" cy="176" r="44" fill="none" stroke="#cf6f61" stroke-width="12" stroke-dasharray="16.12 276.46" stroke-dashoffset="-254.34" transform="rotate(-90 864 176)">
       <animate attributeName="stroke-dasharray" values="0 276.46;16.12 276.46" calcMode="spline" keyTimes="0;1" keySplines="0.22 1 0.36 1" dur="0.6s" begin="0.23s" fill="freeze"/>
     </circle>
-    <circle cx="864" cy="176" r="44" fill="none" stroke="#d4b64e" stroke-width="12" stroke-dasharray="2.00 276.46" stroke-dashoffset="-273.14" transform="rotate(-90 864 176)">
+    <circle cx="864" cy="176" r="44" fill="none" stroke="#d4b64e" stroke-width="12" stroke-dasharray="2.00 276.46" stroke-dashoffset="-272.87" transform="rotate(-90 864 176)">
       <animate attributeName="stroke-dasharray" values="0 276.46;2.00 276.46" calcMode="spline" keyTimes="0;1" keySplines="0.22 1 0.36 1" dur="0.6s" begin="0.28s" fill="freeze"/>
     </circle>
     <text x="864" y="174" text-anchor="middle" fill="#eef0f5" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14" font-weight="500">5</text>

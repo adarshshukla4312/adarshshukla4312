@@ -15,7 +15,7 @@
   <text x="24" y="58" fill="#6b7487" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12" font-weight="400">Last 12 months</text>
 
   <!-- Hero figure (focal point of left column) -->
-  <text x="24" y="112" fill="#111827" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="36" font-weight="500" letter-spacing="-0.72">429</text>
+  <text x="24" y="112" fill="#111827" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="36" font-weight="500" letter-spacing="-0.72">430</text>
   <text x="24" y="132" fill="#4b5565" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12" font-weight="400">Contributions</text>
 
   <!-- Quiet hairline separating primary KPI from secondary metadata -->
@@ -50,13 +50,13 @@
   <line x1="630.5" y1="85.0" x2="630.5" y2="188.0" stroke="#1d4ed8" stroke-opacity="0.28" stroke-width="1" stroke-dasharray="2 3"/>
 
   <!-- Calm single-hue area wash -->
-  <path d="M 312.0 143.0 C 329.7 151.7, 347.4 167.0, 365.1 169.0 C 382.8 171.0, 400.5 171.0, 418.2 171.0 C 435.9 171.0, 453.6 169.8, 471.3 168.0 C 489.0 166.2, 506.7 160.1, 524.4 160.0 C 542.1 159.9, 559.8 160.0, 577.5 159.0 C 595.2 158.0, 612.8 85.0, 630.5 85.0 C 648.2 85.0, 665.9 144.8, 683.6 158.0 C 701.3 171.2, 719.0 167.4, 736.7 172.0 C 754.4 176.6, 772.1 188.0, 789.8 188.0 C 807.5 188.0, 825.2 126.0, 842.9 126.0 C 860.6 126.0, 878.3 142.0, 896.0 150.0 L 896.0 188.0 L 312.0 188.0 Z" fill="url(#area-wash-light)">
+  <path d="M 312.0 143.0 C 329.7 151.7, 347.4 167.0, 365.1 169.0 C 382.8 171.0, 400.5 171.0, 418.2 171.0 C 435.9 171.0, 453.6 169.8, 471.3 168.0 C 489.0 166.2, 506.7 160.1, 524.4 160.0 C 542.1 159.9, 559.8 160.0, 577.5 159.0 C 595.2 158.0, 612.8 85.0, 630.5 85.0 C 648.2 85.0, 665.9 144.8, 683.6 158.0 C 701.3 171.2, 719.0 167.4, 736.7 172.0 C 754.4 176.6, 772.1 188.0, 789.8 188.0 C 807.5 188.0, 825.2 126.0, 842.9 126.0 C 860.6 126.0, 878.3 141.3, 896.0 149.0 L 896.0 188.0 L 312.0 188.0 Z" fill="url(#area-wash-light)">
     <animate attributeName="opacity" values="0;1" calcMode="spline" keyTimes="0;1" keySplines="0.22 1 0.36 1" dur="0.65s" fill="freeze"/>
   </path>
 
   <!-- Crisp single-accent monotone spline (exact-length ease-out draw-in, zero infinite pulsing) -->
-  <path d="M 312.0 143.0 C 329.7 151.7, 347.4 167.0, 365.1 169.0 C 382.8 171.0, 400.5 171.0, 418.2 171.0 C 435.9 171.0, 453.6 169.8, 471.3 168.0 C 489.0 166.2, 506.7 160.1, 524.4 160.0 C 542.1 159.9, 559.8 160.0, 577.5 159.0 C 595.2 158.0, 612.8 85.0, 630.5 85.0 C 648.2 85.0, 665.9 144.8, 683.6 158.0 C 701.3 171.2, 719.0 167.4, 736.7 172.0 C 754.4 176.6, 772.1 188.0, 789.8 188.0 C 807.5 188.0, 825.2 126.0, 842.9 126.0 C 860.6 126.0, 878.3 142.0, 896.0 150.0" fill="none" stroke="#1d4ed8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="788.2" stroke-dashoffset="0">
-    <animate attributeName="stroke-dashoffset" values="788.2;0" calcMode="spline" keyTimes="0;1" keySplines="0.22 1 0.36 1" dur="0.75s" fill="freeze"/>
+  <path d="M 312.0 143.0 C 329.7 151.7, 347.4 167.0, 365.1 169.0 C 382.8 171.0, 400.5 171.0, 418.2 171.0 C 435.9 171.0, 453.6 169.8, 471.3 168.0 C 489.0 166.2, 506.7 160.1, 524.4 160.0 C 542.1 159.9, 559.8 160.0, 577.5 159.0 C 595.2 158.0, 612.8 85.0, 630.5 85.0 C 648.2 85.0, 665.9 144.8, 683.6 158.0 C 701.3 171.2, 719.0 167.4, 736.7 172.0 C 754.4 176.6, 772.1 188.0, 789.8 188.0 C 807.5 188.0, 825.2 126.0, 842.9 126.0 C 860.6 126.0, 878.3 141.3, 896.0 149.0" fill="none" stroke="#1d4ed8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="787.8" stroke-dashoffset="0">
+    <animate attributeName="stroke-dashoffset" values="787.8;0" calcMode="spline" keyTimes="0;1" keySplines="0.22 1 0.36 1" dur="0.75s" fill="freeze"/>
   </path>
 
   <!-- Single crisp peak marker (no glowing halo, no noisy dots on flat months) -->
