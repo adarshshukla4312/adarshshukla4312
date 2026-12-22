@@ -12,7 +12,7 @@
 
 ### About
 
-I'm Adarsh Shukla, an Applied AI Engineer and third-year BCA (AI & Machine Learning) student at Bharati Vidyapeeth Institute of Management and Research (BVIMR) in New Delhi. I build adaptive AI inference engines, voice and multimodal pipelines, hybrid retrieval systems, and agentic workflows with Python, FastAPI, ONNX, Docker, and LangGraph, including [KAIRO](https://github.com/adarshshukla4312/kairo), [GritX](https://github.com/adarshshukla4312/gritx), and [DocPilot](https://github.com/adarshshukla4312/docpilot).
+I'm Adarsh Shukla, an Applied AI Engineer and third-year BCA (AI & Machine Learning) student at Bharati Vidyapeeth Institute of Management and Research (BVIMR) in New Delhi. I build adaptive AI routing and orchestration systems, voice and multimodal pipelines, hybrid retrieval systems, and agentic workflows with Python, FastAPI, ONNX, Docker, and LangGraph, including [KAIRO](https://github.com/adarshshukla4312/kairo), [GritX](https://github.com/adarshshukla4312/gritx), and [DocPilot](https://github.com/adarshshukla4312/docpilot).
 
 I got into systems and AI out of curiosity: wanting to look under the hood, trace what actually happens at runtime, and make the path simpler and faster. Whether I am cutting inference latency, tuning local CPU and GPU throughput, or iterating on retrieval and agent workflows until the benchmarks move, I care about understanding why a system behaves the way it does and improving it one run at a time.
 

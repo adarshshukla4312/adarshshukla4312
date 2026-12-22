@@ -268,7 +268,7 @@ def build_hero_svg(theme: str, langs: list[tuple[str, float, str, str]]) -> str:
 
   <!-- Three focus lines: quiet single accent arrow, calm body copy, zero trailing periods -->
   <text x="24" y="168" fill="{t["accent"]}" font-family="{mono}" font-size="13" font-weight="400">→</text>
-  <text x="44" y="168" fill="{t["secondary"]}" font-family="{mono}" font-size="13" font-weight="400">Building adaptive AI inference, voice, and agent systems</text>
+  <text x="44" y="168" fill="{t["secondary"]}" font-family="{mono}" font-size="13" font-weight="400">Building adaptive AI routing, voice, and agent systems</text>
 
   <text x="24" y="196" fill="{t["accent"]}" font-family="{mono}" font-size="13" font-weight="400">→</text>
   <text x="44" y="196" fill="{t["secondary"]}" font-family="{mono}" font-size="13" font-weight="400">Python, FastAPI, ONNX, Docker, LangGraph, RAG, Voice AI</text>
