@@ -22,15 +22,18 @@ ASSETS = ROOT / "assets"
 
 # Toned semantic language hues tuned to sit calmly inside the Ink ramp (dark, light)
 LANG_PALETTE = {
-    "Java":       ("#c98a4b", "#a36324"),
-    "Python":     ("#38bdf8", "#1d4ed8"),
-    "PHP":        ("#7d86c6", "#4f5999"),
-    "TypeScript": ("#6096d6", "#2b6cb0"),
-    "JavaScript": ("#d4b64e", "#9a7b18"),
-    "HTML":       ("#cf6f61", "#b84334"),
-    "Rust":       ("#cc7e54", "#a8572c"),
-    "C++":        ("#b978a6", "#8c4a79"),
-    "CSS":        ("#8e7cc3", "#6450a1"),
+    "Python":           ("#38bdf8", "#1d4ed8"),
+    "TypeScript":       ("#6096d6", "#2b6cb0"),
+    "JavaScript":       ("#d4b64e", "#9a7b18"),
+    "Java":             ("#c98a4b", "#a36324"),
+    "Rust":             ("#cc7e54", "#a8572c"),
+    "Go":               ("#52b3c2", "#1e7e8c"),
+    "C++":              ("#b978a6", "#8c4a79"),
+    "HTML":             ("#cf6f61", "#b84334"),
+    "CSS":              ("#8e7cc3", "#6450a1"),
+    "PHP":              ("#7d86c6", "#4f5999"),
+    "Shell":            ("#6aa879", "#3d7a4c"),
+    "Jupyter Notebook": ("#d48c4e", "#a85d1f"),
 }
 
 # Unslop Ink Ramp (from unslop/references/tokens.md — zero pure #000000/#ffffff body grays)
@@ -78,7 +81,12 @@ def fetch_github_stats(token: str) -> dict:
             repository {
               isPrivate
               isFork
-              primaryLanguage { name }
+              languages(first: 10, orderBy: {field: SIZE, direction: DESC}) {
+                edges {
+                  size
+                  node { name }
+                }
+              }
             }
             contributions { totalCount }
           }
@@ -114,24 +122,28 @@ def fetch_github_stats(token: str) -> dict:
 
 
 def compute_top_languages(user: dict) -> list[tuple[str, float, str, str]]:
-    counts: dict[str, int] = {}
+    """Aggregate actual code bytes across all languages in public non-fork repos
+    committed to during the rolling 12-month contribution window."""
+    byte_totals: dict[str, int] = {}
     for item in user["contributionsCollection"]["commitContributionsByRepository"]:
         repo = item["repository"]
-        if repo.get("isFork"):
+        if repo.get("isFork") or repo.get("isPrivate"):
             continue
-        lang = (repo.get("primaryLanguage") or {}).get("name")
-        if not lang:
-            continue
-        counts[lang] = counts.get(lang, 0) + int(item["contributions"]["totalCount"])
-    if not counts:
+        for edge in (repo.get("languages") or {}).get("edges", []):
+            name = (edge.get("node") or {}).get("name")
+            size = int(edge.get("size") or 0)
+            if not name or size <= 0:
+                continue
+            byte_totals[name] = byte_totals.get(name, 0) + size
+    if not byte_totals:
         return [
-            ("Java", 46.1, *LANG_PALETTE["Java"]),
-            ("Python", 23.9, *LANG_PALETTE["Python"]),
-            ("TypeScript", 12.4, *LANG_PALETTE["TypeScript"]),
-            ("HTML", 10.3, *LANG_PALETTE["HTML"]),
-            ("JavaScript", 7.3, *LANG_PALETTE["JavaScript"]),
+            ("Python", 36.4, *LANG_PALETTE["Python"]),
+            ("TypeScript", 19.9, *LANG_PALETTE["TypeScript"]),
+            ("JavaScript", 18.4, *LANG_PALETTE["JavaScript"]),
+            ("HTML", 14.6, *LANG_PALETTE["HTML"]),
+            ("CSS", 10.6, *LANG_PALETTE["CSS"]),
         ]
-    top = sorted(counts.items(), key=lambda kv: kv[1], reverse=True)[:5]
+    top = sorted(byte_totals.items(), key=lambda kv: kv[1], reverse=True)[:5]
     total = sum(v for _, v in top) or 1
     out = []
     for name, val in top:
@@ -256,18 +268,18 @@ def build_hero_svg(theme: str, langs: list[tuple[str, float, str, str]]) -> str:
 
   <!-- Three focus lines: quiet single accent arrow, calm body copy, zero trailing periods -->
   <text x="24" y="168" fill="{t["accent"]}" font-family="{mono}" font-size="13" font-weight="400">→</text>
-  <text x="44" y="168" fill="{t["secondary"]}" font-family="{mono}" font-size="13" font-weight="400">Building reliable and cost-efficient LLMs and Agents</text>
+  <text x="44" y="168" fill="{t["secondary"]}" font-family="{mono}" font-size="13" font-weight="400">Building adaptive AI inference, voice, and agent systems</text>
 
   <text x="24" y="196" fill="{t["accent"]}" font-family="{mono}" font-size="13" font-weight="400">→</text>
-  <text x="44" y="196" fill="{t["secondary"]}" font-family="{mono}" font-size="13" font-weight="400">Python, FastAPI, Docker, LangChain, LangGraph, Agentic AI</text>
+  <text x="44" y="196" fill="{t["secondary"]}" font-family="{mono}" font-size="13" font-weight="400">Python, FastAPI, ONNX, Docker, LangGraph, RAG, Voice AI</text>
 
   <text x="24" y="224" fill="{t["accent"]}" font-family="{mono}" font-size="13" font-weight="400">→</text>
   <text x="44" y="224" fill="{t["muted"]}" font-family="{mono}" font-size="13" font-weight="400">Learning every single day (Better than yesterday)</text>
 
-  <!-- Right column: Moment 1 — Top languages by commit (concentric 8px inner card) -->
+  <!-- Right column: Moment 1 - Top languages across active repos (concentric 8px inner card) -->
   <rect x="608" y="64" width="328" height="184" rx="8" fill="{t["card"]}" stroke="{t["hairline"]}" stroke-opacity="{t["hair_op"]}" stroke-width="1"/>
 {bevel_inner}
-  <text x="628" y="92" fill="{t["text"]}" font-family="{sans}" font-size="13" font-weight="500">Top languages by commit</text>
+  <text x="628" y="92" fill="{t["text"]}" font-family="{sans}" font-size="13" font-weight="500">Top languages (active repos)</text>
   <line x1="628" y1="104" x2="916" y2="104" stroke="{t["hairline"]}" stroke-opacity="{t["hair_op"]}" stroke-width="1"/>
 
 {chr(10).join(legend_rows)}
