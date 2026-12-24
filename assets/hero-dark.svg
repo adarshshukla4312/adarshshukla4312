@@ -33,46 +33,46 @@
   <g>
     <rect x="628" y="115" width="8" height="8" rx="2" fill="#38bdf8"/>
     <text x="644" y="124" fill="#a3a9b8" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" font-weight="400">Python</text>
-    <text x="780" y="124" text-anchor="end" fill="#7a8296" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="400">39%</text>
+    <text x="780" y="124" text-anchor="end" fill="#7a8296" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="400">46%</text>
   </g>
   <g>
     <rect x="628" y="139" width="8" height="8" rx="2" fill="#6096d6"/>
     <text x="644" y="148" fill="#a3a9b8" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" font-weight="400">TypeScript</text>
-    <text x="780" y="148" text-anchor="end" fill="#7a8296" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="400">19%</text>
+    <text x="780" y="148" text-anchor="end" fill="#7a8296" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="400">17%</text>
   </g>
   <g>
     <rect x="628" y="163" width="8" height="8" rx="2" fill="#d4b64e"/>
     <text x="644" y="172" fill="#a3a9b8" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" font-weight="400">JavaScript</text>
-    <text x="780" y="172" text-anchor="end" fill="#7a8296" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="400">18%</text>
+    <text x="780" y="172" text-anchor="end" fill="#7a8296" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="400">16%</text>
   </g>
   <g>
     <rect x="628" y="187" width="8" height="8" rx="2" fill="#cf6f61"/>
     <text x="644" y="196" fill="#a3a9b8" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" font-weight="400">HTML</text>
-    <text x="780" y="196" text-anchor="end" fill="#7a8296" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="400">14%</text>
+    <text x="780" y="196" text-anchor="end" fill="#7a8296" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="400">13%</text>
   </g>
   <g>
     <rect x="628" y="211" width="8" height="8" rx="2" fill="#8e7cc3"/>
     <text x="644" y="220" fill="#a3a9b8" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" font-weight="400">CSS</text>
-    <text x="780" y="220" text-anchor="end" fill="#7a8296" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="400">10%</text>
+    <text x="780" y="220" text-anchor="end" fill="#7a8296" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="400">9%</text>
   </g>
 
   <!-- Animated Donut (one-shot ease-out sweep, zero infinite spinning rings) -->
   <g>
     <circle cx="864" cy="176" r="44" fill="none" stroke="#1a1e28" stroke-width="12"/>
-    <circle cx="864" cy="176" r="44" fill="none" stroke="#38bdf8" stroke-width="12" stroke-dasharray="106.53 276.46" stroke-dashoffset="-0.00" transform="rotate(-90 864 176)">
-      <animate attributeName="stroke-dasharray" values="0 276.46;106.53 276.46" calcMode="spline" keyTimes="0;1" keySplines="0.22 1 0.36 1" dur="0.6s" begin="0.08s" fill="freeze"/>
+    <circle cx="864" cy="176" r="44" fill="none" stroke="#38bdf8" stroke-width="12" stroke-dasharray="123.94 276.46" stroke-dashoffset="-0.00" transform="rotate(-90 864 176)">
+      <animate attributeName="stroke-dasharray" values="0 276.46;123.94 276.46" calcMode="spline" keyTimes="0;1" keySplines="0.22 1 0.36 1" dur="0.6s" begin="0.08s" fill="freeze"/>
     </circle>
-    <circle cx="864" cy="176" r="44" fill="none" stroke="#6096d6" stroke-width="12" stroke-dasharray="49.85 276.46" stroke-dashoffset="-108.93" transform="rotate(-90 864 176)">
-      <animate attributeName="stroke-dasharray" values="0 276.46;49.85 276.46" calcMode="spline" keyTimes="0;1" keySplines="0.22 1 0.36 1" dur="0.6s" begin="0.13s" fill="freeze"/>
+    <circle cx="864" cy="176" r="44" fill="none" stroke="#6096d6" stroke-width="12" stroke-dasharray="44.32 276.46" stroke-dashoffset="-126.34" transform="rotate(-90 864 176)">
+      <animate attributeName="stroke-dasharray" values="0 276.46;44.32 276.46" calcMode="spline" keyTimes="0;1" keySplines="0.22 1 0.36 1" dur="0.6s" begin="0.13s" fill="freeze"/>
     </circle>
-    <circle cx="864" cy="176" r="44" fill="none" stroke="#d4b64e" stroke-width="12" stroke-dasharray="45.98 276.46" stroke-dashoffset="-161.18" transform="rotate(-90 864 176)">
-      <animate attributeName="stroke-dasharray" values="0 276.46;45.98 276.46" calcMode="spline" keyTimes="0;1" keySplines="0.22 1 0.36 1" dur="0.6s" begin="0.18s" fill="freeze"/>
+    <circle cx="864" cy="176" r="44" fill="none" stroke="#d4b64e" stroke-width="12" stroke-dasharray="41.00 276.46" stroke-dashoffset="-173.06" transform="rotate(-90 864 176)">
+      <animate attributeName="stroke-dasharray" values="0 276.46;41.00 276.46" calcMode="spline" keyTimes="0;1" keySplines="0.22 1 0.36 1" dur="0.6s" begin="0.18s" fill="freeze"/>
     </circle>
-    <circle cx="864" cy="176" r="44" fill="none" stroke="#cf6f61" stroke-width="12" stroke-dasharray="36.86 276.46" stroke-dashoffset="-209.56" transform="rotate(-90 864 176)">
-      <animate attributeName="stroke-dasharray" values="0 276.46;36.86 276.46" calcMode="spline" keyTimes="0;1" keySplines="0.22 1 0.36 1" dur="0.6s" begin="0.23s" fill="freeze"/>
+    <circle cx="864" cy="176" r="44" fill="none" stroke="#cf6f61" stroke-width="12" stroke-dasharray="32.71 276.46" stroke-dashoffset="-216.47" transform="rotate(-90 864 176)">
+      <animate attributeName="stroke-dasharray" values="0 276.46;32.71 276.46" calcMode="spline" keyTimes="0;1" keySplines="0.22 1 0.36 1" dur="0.6s" begin="0.23s" fill="freeze"/>
     </circle>
-    <circle cx="864" cy="176" r="44" fill="none" stroke="#8e7cc3" stroke-width="12" stroke-dasharray="25.52 276.46" stroke-dashoffset="-248.81" transform="rotate(-90 864 176)">
-      <animate attributeName="stroke-dasharray" values="0 276.46;25.52 276.46" calcMode="spline" keyTimes="0;1" keySplines="0.22 1 0.36 1" dur="0.6s" begin="0.28s" fill="freeze"/>
+    <circle cx="864" cy="176" r="44" fill="none" stroke="#8e7cc3" stroke-width="12" stroke-dasharray="22.48 276.46" stroke-dashoffset="-251.58" transform="rotate(-90 864 176)">
+      <animate attributeName="stroke-dasharray" values="0 276.46;22.48 276.46" calcMode="spline" keyTimes="0;1" keySplines="0.22 1 0.36 1" dur="0.6s" begin="0.28s" fill="freeze"/>
     </circle>
     <text x="864" y="174" text-anchor="middle" fill="#eef0f5" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14" font-weight="500">5</text>
     <text x="864" y="190" text-anchor="middle" fill="#7a8296" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11" font-weight="400">languages</text>
